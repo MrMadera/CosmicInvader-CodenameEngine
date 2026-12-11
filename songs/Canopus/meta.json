@@ -1,0 +1,15 @@
+{
+	"customValues": {},
+	"color": "#FFFFFF",
+	"opponentModeAllowed": true,
+	"icon": "face",
+	"difficulties": [
+		"Hard"
+	],
+	"coopAllowed": true,
+	"stepsPerBeat": 4,
+	"displayName": "Canopus",
+	"needsVoices": false,
+	"beatsPerMeasure": 4,
+	"bpm": 140
+}
