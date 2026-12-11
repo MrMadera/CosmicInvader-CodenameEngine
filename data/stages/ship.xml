@@ -1,0 +1,15 @@
+<!DOCTYPE codename-engine-stage>
+<stage folder="stages/ship/" name="ship" zoom="0.6">
+	<sprite x="-756.75662492919" scroll="0" sprite="sky" y="-531.293943443719" type="none" scalex="1.18897739686937" scaley="1.21001748807746" name="sprite_6"/>
+	<sprite x="301.428571325981" scroll="0.1" sprite="sun" y="-139.662948406341" type="none" name="sprite_10"/>
+	<sprite x="121.018621336019" scroll="0.2" sprite="planet1" y="100.141288635052" type="none" name="sprite_7"/>
+	<sprite x="-373.809520006415" scroll="0.3" sprite="planet3" y="-95.019619237209" type="none" name="sprite_9"/>
+	<sprite x="1074.06909506052" scroll="0.5" sprite="planet2" y="-91.1223299595126" type="none" name="sprite_8"/>
+	<sprite x="-1121.19522033829" sprite="reflect" y="-185.79806508463" type="none" name="sprite_5"/>
+	<sprite x="-1127.6020196046" sprite="main" y="-345.96879380178" type="none" name="sprite_3"/>
+	<girlfriend scale="1" x="496" scroll="1" y="325"/>
+	<sprite x="-118.226892457611" sprite="alien" y="340.62091635592" type="beat" name="sprite_11"/>
+	<dad x="132.057398348533" y="317.823006643378"/>
+	<boyfriend x="1074.0275194169" y="330.338140634559"/>
+	<sprite x="-1133" sprite="light" y="-326" type="none" alpha="0.5" name="sprite_4"/>
+</stage>

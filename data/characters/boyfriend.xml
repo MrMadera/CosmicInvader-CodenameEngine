@@ -1,0 +1,12 @@
+<!DOCTYPE codename-engine-character>
+<character y="340" sprite="BOYFRIEND" flipX="true" isPlayer="true" icon="bf" color="#30B0D1">
+	<anim name="idle" anim="idle"/>
+	<anim name="singDOWN" anim="joint pose down" x="-7" y="-50"/>
+	<anim name="singRIGHT" anim="joint pose right" x="-34" y="-3"/>
+	<anim name="singLEFT" anim="joint pose left" x="8" y="8"/>
+	<anim name="singUP" anim="joint pose up" x="-32" y="35"/>
+	<anim name="joint up miss" anim="joint up miss" x="-29" y="37"/>
+	<anim name="joint down miss" anim="joint down miss" x="-5" y="-18"/>
+	<anim name="joint left miss" anim="joint left miss" x="15" y="30"/>
+	<anim name="joint right miss" anim="joint right miss" x="-26" y="37"/>
+</character>
