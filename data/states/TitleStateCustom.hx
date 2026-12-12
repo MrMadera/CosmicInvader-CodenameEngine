@@ -3,6 +3,7 @@ import openfl.display.BlendMode;
 import funkin.backend.week.Week;
 import funkin.editors.EditorPicker;
 import funkin.savedata.FunkinSave;
+import funkin.menus.ModSwitchMenu;
 
 var wiggleShader:CustomShader = new CustomShader('boiling');
 var boilingTime:Float = 0;
