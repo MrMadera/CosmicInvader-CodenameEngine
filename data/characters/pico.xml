@@ -1,0 +1,13 @@
+<!DOCTYPE codename-engine-character>
+<character y="260" sprite="PICO" flipX="true" camx="-100" camy="100" isPlayer="true">
+	<anim name="idle" anim="Pico Idle Dance"/>
+	<anim name="singDOWN" anim="Pico Down Note" x="104" y="-90" indices="0..13"/>
+	<anim name="singRIGHT" anim="Pico Note Right" x="-54" y="-15" indices="0..13"/>
+	<anim name="singLEFT" anim="Pico NOTE LEFT" x="95" y="-11" indices="0..13"/>
+	<anim name="singUP" anim="pico Up note" x="34" y="24" indices="0..13"/>
+	<anim name="Pico burp" anim="Pico burp"/>
+	<anim name="pico Up note miss" anim="pico Up note miss" x="41" y="61"/>
+	<anim name="Pico Down Note MISS" anim="Pico Down Note MISS" x="104" y="-100"/>
+	<anim name="Pico NOTE LEFT miss" anim="Pico NOTE LEFT miss" x="98" y="-9"/>
+	<anim name="Pico Note Right Miss" anim="Pico Note Right Miss" x="-54" y="-7"/>
+</character>

@@ -428,11 +428,13 @@ function postUpdate(elapsed)
         }
     }
 
-    if (FlxG.keys.justPressed.SEVEN) {
+    if (controls.SWITCHMOD || FlxG.keys.justPressed.SEVEN && currentStatus == CurrentStatus.ACTIVE)
+    {
         persistentUpdate = false;
         persistentDraw = true;
-        openSubState(new EditorPicker());
+        openSubState(controls.SWITCHMOD ? new ModSwitchMenu() : new EditorPicker());
     }
+
 }
 
 var justOverlapedSongsStory:Bool = true;

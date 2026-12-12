@@ -1,9 +1,21 @@
 import openfl.display.BlendMode;
+importScript('data/scripts/dropshadow-effect');
 
 function postCreate() {
     sprite_5.blend = BlendMode.ADD;
     sprite_4.blend = BlendMode.ADD;
     sprite_10.blend = BlendMode.ADD;
+
+    for (char in [dad, boyfriend, gf]) {
+        var dropShadow = getDropShadow(char);
+
+        dropShadow.setAdjustColor(
+            0,
+            -10,
+            0,
+            0
+        );
+    }
 }
 
 function postUpdate(elapsed) {
