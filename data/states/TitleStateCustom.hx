@@ -434,7 +434,7 @@ function postUpdate(elapsed)
                 var songsItem = mainMenuItemsGrp.members[0];
                 if(songsItem != null)
                 {
-                    FlxTween.tween(songsItem, {x: 40}, 0.6, {ease: FlxEase.quartOut});
+                    FlxTween.tween(songsItem, {x: 40}, 0.4, {ease: FlxEase.quartOut});
                 }
 
                 FlxTween.cancelTweensOf(iconLeft);
@@ -575,7 +575,7 @@ function enterSongFreeplay()
     
     currentStatus = CurrentStatus.INACTIVE;
     FlxG.sound.play(Paths.sound('menu-accept-special'));
-    FlxG.sound.music.fadeOut(0.45);
+    FlxG.sound.music.fadeOut(0.35);
     
     blackBackground.alpha = 0.45;
     whiteBackground.alpha = 1;
@@ -584,10 +584,10 @@ function enterSongFreeplay()
 
     FlxTween.tween(whiteBackground, {alpha: 0}, 0.67);
 
-    new FlxTimer().start(0.54, function(tmr:FlxTimer)
+    new FlxTimer().start(0.3, function(tmr:FlxTimer)
     {
-        FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.73, {ease: FlxEase.quartIn});
-        FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
+        FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.67, {ease: FlxEase.quartIn});
+        FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.67, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
 		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', false, false);
             FlxG.switchState(new PlayState());
@@ -651,7 +651,7 @@ function itemInteract(name:String)
             var songsItem = mainMenuItemsGrp.members[0];
             if(songsItem != null)
             {
-                FlxTween.tween(songsItem, {x: FlxG.width / 2 - songsItem.width / 2}, 0.6, {ease: FlxEase.quartOut});
+                FlxTween.tween(songsItem, {x: FlxG.width / 2 - songsItem.width / 2}, 0.4, {ease: FlxEase.quartOut});
                 songsItem.animation.play('idle', true);
             }
         case 'freeplay':
@@ -731,7 +731,7 @@ function hideMainItems(excludeItemWithID:Array<Int> = [])
             }
             if(exclude) continue;
         }
-        FlxTween.tween(item, {alpha: 0, y: item.oY - 10}, 0.65, {ease: FlxEase.quartOut});
+        FlxTween.tween(item, {alpha: 0, y: item.oY - 30}, 0.45, {ease: FlxEase.quartOut});
     }
 }
 
@@ -832,8 +832,8 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
     characterRender.x = FlxG.width - characterRender.width + 110;
     
     characterRender.alpha = 0;
-    characterRender.y += 10;
-    FlxTween.tween(characterRender, {alpha: 1, y: characterRender.y - 10}, 0.35, {ease: FlxEase.quartOut, onComplete: function(twn:FlxTween)
+    characterRender.y += 30;
+    FlxTween.tween(characterRender, {alpha: 1, y: characterRender.y - 30}, 0.35, {ease: FlxEase.quartOut, onComplete: function(twn:FlxTween)
     {
         FlxTween.tween(characterRender, {y: characterRender.y - 4}, 2, {ease: FlxEase.smoothStepInOut, type: 4});
         FlxTween.tween(characterRender, {angle: 1}, 3, {ease: FlxEase.smootherStepInOut, type: 4});
