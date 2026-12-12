@@ -495,6 +495,8 @@ var freeplayTextsAngle:Float = 0;
 public static var characterName:String = 'bf';
 function handleFreeplayBehaviour(elapsed:Float)
 {
+    freeplayTexts.angle = FlxMath.lerp(freeplayTexts.angle, freeplayTextsAngle, elapsed * 10);
+    
     if(currentStatus != CurrentStatus.ACTIVE) return;
     if(currentMenu != CurrentMenu.FREEPLAY) return;
 
@@ -517,8 +519,6 @@ function handleFreeplayBehaviour(elapsed:Float)
     {
         changeCharacter(characterName == 'bf' ? 'pico' : 'bf');
     }
-
-    freeplayTexts.angle = FlxMath.lerp(freeplayTexts.angle, freeplayTextsAngle, elapsed * 10);
 }
 
 public static var curSelectedFreeplay:Int = 0;
