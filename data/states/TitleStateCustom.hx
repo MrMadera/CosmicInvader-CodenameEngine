@@ -496,7 +496,7 @@ public static var characterName:String = 'bf';
 function handleFreeplayBehaviour(elapsed:Float)
 {
     freeplayTexts.angle = FlxMath.lerp(freeplayTexts.angle, freeplayTextsAngle, elapsed * 10);
-    
+
     if(currentStatus != CurrentStatus.ACTIVE) return;
     if(currentMenu != CurrentMenu.FREEPLAY) return;
 
@@ -769,6 +769,7 @@ function showFreeplayItems()
     FlxTween.cancelTweensOf(characterRender);
     FlxTween.cancelTweensOf(infoTab);
     FlxTween.cancelTweensOf(infoTxt);
+    FlxTween.cancelTweensOf(pressCToChange);
 
     FlxTween.tween(lights, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(centerDisc, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
@@ -779,6 +780,7 @@ function showFreeplayItems()
     FlxTween.tween(characterRender, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTab, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTxt, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(pressCToChange, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function changeCharacter(charName:String, ignoreSound:Bool = false)
