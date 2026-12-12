@@ -306,6 +306,7 @@ function initFreeplayMenu()
     lights.loadGraphic(Paths.image('menus/freeplay/lights'));
     lights.antialiasing = true;
     lights.screenCenter();
+    lights.color = characterName == 'bf' ? 0xFF00FFFF : 0xFF1CFF00;
     add(lights);
 
     centerDisc = new FlxSprite();
@@ -925,7 +926,8 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
     if(currentMenu == CurrentMenu.FREEPLAY)
     {
         FlxTween.cancelTweensOf(bgColor);
-        FlxTween.color(bgColor, 0.4, bgColor.color, characterName == 'bf' ? 0xFF70B6C1 : 0xFF80C170);
+        FlxTween.color(bgColor, 0.25, bgColor.color, characterName == 'bf' ? 0xFF70B6C1 : 0xFF80C170);
+        FlxTween.color(lights, 0.25, lights.color, characterName == 'bf' ? 0xFF00FFFF : 0xFF1CFF00);
     }
 }
 
