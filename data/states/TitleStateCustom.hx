@@ -2,6 +2,7 @@ import funkin.options.OptionsMenu;
 import openfl.display.BlendMode;
 import funkin.backend.week.Week;
 import funkin.editors.EditorPicker;
+import funkin.savedata.FunkinSave;
 
 enum CurrentStatus
 {
@@ -19,6 +20,7 @@ enum CurrentMenu
 
 var currentMenu:CurrentMenu;
 var currentStatus:CurrentStatus;
+var bgColor:FlxSprite;
 var blackBackgroundTOP:FlxSprite;
 function create()
 {
@@ -45,9 +47,10 @@ function create()
     koolShader.iTime = 0;
     koolShader.amount = 0.5;
 
-    var bgColor = new FlxSprite();
+    bgColor = new FlxSprite();
     bgColor.makeGraphic(FlxG.width + 40, FlxG.height + 40, 0xFFDEDEDE);
     bgColor.screenCenter();
+    bgColor.color = 0xFFFFFFFF;
     add(bgColor);
 
     var bg = new FlxSprite();
@@ -75,10 +78,23 @@ function create()
     blackBackgroundTOP.alpha = 0;
     add(blackBackgroundTOP);
 
+    poloUp = new FlxSprite();
+    poloUp.loadGraphic(Paths.image('menus/main/polo'));
+    poloUp.flipY = true;
+    poloUp.scrollFactor.set(0, 0);
+    add(poloUp);
+
+    poloDown = new FlxSprite();
+    poloDown.loadGraphic(Paths.image('menus/main/polo'));
+    poloDown.y = FlxG.height - poloDown.height;
+    poloDown.scrollFactor.set(0, 0);
+    add(poloDown);
+    
+    iconRight.y = poloUp.y + poloUp.height + 25;
+    iconLeft.y = poloDown.y - iconLeft.height - 25;
+
     freeplayTextsAngle = curSelectedFreeplay * 120;
     freeplayTexts.angle = curSelectedFreeplay * 120;
-
-    changeCharacter(characterName, true);
 }
 
 function initTitleState()
@@ -105,18 +121,6 @@ var iconLeft:FlxSprite;
 var koolShader:CustomShader;
 function initMainMenu()
 {
-    poloUp = new FlxSprite();
-    poloUp.loadGraphic(Paths.image('menus/main/polo'));
-    poloUp.flipY = true;
-    poloUp.scrollFactor.set(0, 0);
-    add(poloUp);
-
-    poloDown = new FlxSprite();
-    poloDown.loadGraphic(Paths.image('menus/main/polo'));
-    poloDown.y = FlxG.height - poloDown.height;
-    poloDown.scrollFactor.set(0, 0);
-    add(poloDown);
-
     selectedObj = new FlxSprite();
     selectedObj.loadGraphic(Paths.image('menus/main/selectCapsule'));
     selectedObj.antialiasing = true;
@@ -145,14 +149,12 @@ function initMainMenu()
     iconRight.loadGraphic(Paths.image('menus/main/songsIcon'));
     iconRight.antialiasing = true;
     iconRight.x = FlxG.width - iconRight.width - 25;
-    iconRight.y = poloUp.y + poloUp.height + 25;
     add(iconRight);
     
     iconLeft = new FlxSprite();
     iconLeft.loadGraphic(Paths.image('menus/main/songsIcon'));
     iconLeft.antialiasing = true;
     iconLeft.x = 25;
-    iconLeft.y = poloDown.y - iconLeft.height - 25;
     add(iconLeft);
 
     if(currentMenu != CurrentMenu.MAIN)
@@ -205,6 +207,9 @@ function initSongsMenu()
 
 var whiteBackground:FlxSprite;
 var blackBackground:FlxSprite;
+var infoTab:FlxSprite;
+var infoTxt:FlxText;
+var characterRender:FlxSprite;
 var lights:FlxSprite;
 var centerDisc:FlxSprite;
 var bluThing:FlxSprite;
@@ -219,6 +224,25 @@ function initFreeplayMenu()
     whiteBackground.screenCenter();
     whiteBackground.alpha = 0;
     add(whiteBackground);
+    
+    infoTab = new FlxSprite();
+    infoTab.loadGraphic(Paths.image('menus/freeplay/infoTab'));
+    infoTab.screenCenter();
+    infoTab.antialiasing = true;
+    infoTab.x = 65;
+    add(infoTab);
+
+    infoTxt = new FlxText(70, infoTab.y + 10, infoTab.width - 10, 'Song');
+    infoTxt.setFormat(Paths.font('GAU_pop_magic.ttf'), 22, 0xFFFFFFFF, "center");
+    infoTxt.antialiasing = true;
+    add(infoTxt);
+
+    characterRender = new FlxSprite();
+    characterRender.loadGraphic(Paths.image('menus/freeplay/bf'));
+    characterRender.screenCenter();
+    characterRender.antialiasing = true;
+    characterRender.x = FlxG.width - characterRender.width + 150;
+    add(characterRender);
 
     lights = new FlxSprite();
     lights.loadGraphic(Paths.image('menus/freeplay/lights'));
@@ -266,6 +290,9 @@ function initFreeplayMenu()
     if(currentMenu != CurrentMenu.FREEPLAY)
     {
         lights.alpha = 0;
+        infoTab.alpha = 0;
+        infoTxt.alpha = 0;
+        characterRender.alpha = 0;
         centerDisc.alpha = 0;
         wheel.alpha = 0;
         bluThing.alpha = 0;
@@ -362,6 +389,8 @@ function postUpdate(elapsed)
                 hideFreeplayItems();
                 showSongsItems();
                 showMainItems([1, 2]);
+
+                FlxTween.color(bgColor, 0.4, bgColor.color, 0xFFFFFFFF);
             case CurrentMenu.SONGS:
                 currentMenu = CurrentMenu.MAIN;
                     
@@ -486,6 +515,11 @@ function changeSelection(change:Int = 0)
 
         default:
     }
+
+    var saveData = FunkinSave.getSongHighscore(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', []);
+    var score = saveData.score;
+
+    infoTxt.text = '- ' + songNames[curSelectedFreeplay] + ' -\n\nCloudyWave\n\nScore: ' + score;
 }
 
 var songNames:Array<String> = [
@@ -580,6 +614,8 @@ function itemInteract(name:String)
             hideMainItems();
             hideSongsItems();
             showFreeplayItems();
+
+            changeCharacter(characterName, true);
         case 'options': FlxG.switchState(new OptionsMenu());
         default: 
     }
@@ -671,6 +707,9 @@ function hideFreeplayItems()
     FlxTween.tween(bluThing, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(freeplayTexts, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterIcon, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(characterRender, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTab, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTxt, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function showFreeplayItems()
@@ -681,6 +720,9 @@ function showFreeplayItems()
     FlxTween.tween(bluThing, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(freeplayTexts, {alpha: 0.8}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterIcon, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(characterRender, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTab, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTxt, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function changeCharacter(charName:String, ignoreSound:Bool = false)
@@ -693,6 +735,47 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
     characterIcon.animation.addByPrefix('idle', 'idle', 8, false);
     characterIcon.animation.addByPrefix('confirm', 'confirm0', 8, false);
     characterIcon.animation.play('idle', true);
+
+    characterIcon.screenCenter();
+    characterIcon.scale.set(4.5, 4.5);
+    FlxTween.tween(characterIcon, {"scale.x": 4, "scale.y": 4}, 0.45, {ease: FlxEase.quartOut});
+
+    switch(characterName)
+    {
+        case 'bf': characterIcon.offset.set(0, 5);
+        case 'pico': characterIcon.offset.set(0, 0);
+    }
+
+    FlxTween.cancelTweensOf(characterRender);
+
+    characterRender.loadGraphic(Paths.image('menus/freeplay/' + charName));
+    characterRender.screenCenter();
+    characterRender.x = FlxG.width - characterRender.width + 110;
+    
+    characterRender.alpha = 0;
+    characterRender.y += 10;
+    FlxTween.tween(characterRender, {alpha: 1, y: characterRender.y - 10}, 0.35, {ease: FlxEase.quartOut, onComplete: function(twn:FlxTween)
+    {
+        FlxTween.tween(characterRender, {y: characterRender.y - 4}, 2, {ease: FlxEase.smoothStepInOut, type: 4});
+        FlxTween.tween(characterRender, {angle: 1}, 3, {ease: FlxEase.smootherStepInOut, type: 4});
+    }});
+
+    switch(characterName)
+    {
+        case 'bf': characterRender.offset.set(0, 0);
+        case 'pico': characterRender.offset.set(45, 0);
+    }
+
+    var saveData = FunkinSave.getSongHighscore(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', []);
+    var score = saveData.score;
+
+    infoTxt.text = '- ' + songNames[curSelectedFreeplay] + ' -\n\nCloudyWave\n\nScore: ' + score;
+
+    if(currentMenu == CurrentMenu.FREEPLAY)
+    {
+        FlxTween.cancelTweensOf(bgColor);
+        FlxTween.color(bgColor, 0.4, bgColor.color, characterName == 'bf' ? 0xFF70B6C1 : 0xFF80C170);
+    }
 }
 
 class MainMenuObj extends FlxSprite
