@@ -31,6 +31,7 @@ function create()
             trace('Set target menu to FREEPLAY');
         default:
             trace('No target menu has been set! ' + comeFrom);
+            currentMenu = CurrentMenu.MAIN;
     }
     currentStatus = CurrentStatus.ACTIVE;
 
