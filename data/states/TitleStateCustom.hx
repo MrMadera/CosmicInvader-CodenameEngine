@@ -4,6 +4,7 @@ import funkin.backend.week.Week;
 import funkin.editors.EditorPicker;
 import funkin.savedata.FunkinSave;
 import funkin.menus.ModSwitchMenu;
+import flixel.addons.transition.FlxTransitionableState;
 
 var wiggleShader:CustomShader = new CustomShader('boiling');
 var boilingTime:Float = 0;
@@ -26,12 +27,20 @@ var currentMenu:CurrentMenu;
 var currentStatus:CurrentStatus;
 var bgColor:FlxSprite;
 var blackBackgroundTOP:FlxSprite;
+
+function preCreate()
+{
+    FlxTransitionableState.skipTransIn = true;
+    FlxTransitionableState.skipTransOut = true;
+}
+
 function create()
 {
+
     switch(comeFrom)
     {
         case 'funkin.menus.TitleState':
-            currentMenu = CurrentMenu.MAIN;
+            currentMenu = CurrentMenu.TITLE;
         case 'funkin.menus.MainMenuState':
             currentMenu = CurrentMenu.MAIN;
             trace('Set target menu to MAIN');
@@ -73,6 +82,13 @@ function create()
     blackBackground.alpha = 0;
     add(blackBackground);
 
+    whiteBackground = new FlxSprite();
+    whiteBackground.makeGraphic(1500, 1000, 0xFFFFFFFF);
+    whiteBackground.antialiasing = true;
+    whiteBackground.screenCenter();
+    whiteBackground.alpha = 0;
+    add(whiteBackground);
+
     initTitleState();
     initMainMenu();
     initSongsMenu();
@@ -104,9 +120,32 @@ function create()
     freeplayTexts.angle = curSelectedFreeplay * 120;
 }
 
+var logo:FlxSprite;
 function initTitleState()
 {
+    logo = new FlxSprite();
+    logo.loadGraphic(Paths.image('menus/title/logo'));
+    logo.antialiasing = true;
+    logo.alpha = 0;
+    logo.scale.set(0.75, 0.75);
+    logo.updateHitbox();
+    logo.screenCenter();
+    logo.shader = wiggleShader;
+    add(logo);
 
+    if(currentMenu != CurrentMenu.TITLE)
+    {
+        logo.alpha = 0;
+    }
+    else
+    {
+        logo.y += 30;
+        FlxTween.tween(logo, {alpha: 1, y: logo.y - 30}, 0.65, {ease: FlxEase.quartOut, onComplete: function(twn:FlxTween)
+        {
+            FlxTween.tween(logo, {y: logo.y - 4}, 2, {ease: FlxEase.smoothStepInOut, type: 4});
+            FlxTween.tween(logo, {angle: 1}, 3, {ease: FlxEase.smootherStepInOut, type: 4});
+        }});
+    }
 }
 
 var mainMenuItems:Array<String> = [
@@ -224,15 +263,10 @@ var bluThing:FlxSprite;
 var wheel:FlxSprite;
 var freeplayTexts:FlxSprite;
 var characterIcon:FlxSprite;
+
+var characterIconTimer:FlxTimer;
 function initFreeplayMenu()
 {
-    whiteBackground = new FlxSprite();
-    whiteBackground.makeGraphic(1500, 1000, 0xFFFFFFFF);
-    whiteBackground.antialiasing = true;
-    whiteBackground.screenCenter();
-    whiteBackground.alpha = 0;
-    add(whiteBackground);
-
     pressCToChange = new FlxText(70, 0, FlxG.width, 'Press C to change character');
     pressCToChange.setFormat(Paths.font('GAU_pop_magic.ttf'), 24, 0xFFFFFFFF, "center");
     pressCToChange.antialiasing = true;
@@ -247,6 +281,7 @@ function initFreeplayMenu()
     infoTab.screenCenter();
     infoTab.antialiasing = true;
     infoTab.x = 65;
+    infoTab.shader = wiggleShader;
     add(infoTab);
 
     infoTxt = new FlxText(70, infoTab.y + 10, infoTab.width - 10, 'Song');
@@ -309,6 +344,11 @@ function initFreeplayMenu()
     characterIcon.antialiasing = false;
     characterIcon.screenCenter();
     add(characterIcon);
+
+    characterIconTimer = new FlxTimer().start(1, function(tmr:FlxTimer)
+    {
+        if(characterIcon != null) characterIcon.angle = characterIcon.angle == -1 ? 1 : -1;
+    }, 0);
 
     if(currentMenu != CurrentMenu.FREEPLAY)
     {
@@ -401,17 +441,19 @@ function postUpdate(elapsed)
         selectedObj.scale.set(mult, mult);
     }
 
+    handleTitleBehaviour(elapsed);
     handleSongsBehaviour(elapsed);
     handleFreeplayBehaviour(elapsed);
 
     if(controls.BACK)
     {
         if(currentStatus == CurrentStatus.INACTIVE) return;
-        FlxG.sound.play(Paths.sound('menu-cancel'));
 
         switch(currentMenu)
         {
             case CurrentMenu.FREEPLAY:
+
+                FlxG.sound.play(Paths.sound('menu-cancel'));
                 currentMenu = CurrentMenu.SONGS;
 
                 var songsItem = mainMenuItemsGrp.members[0];
@@ -426,6 +468,7 @@ function postUpdate(elapsed)
 
                 FlxTween.color(bgColor, 0.4, bgColor.color, 0xFFFFFFFF);
             case CurrentMenu.SONGS:
+                FlxG.sound.play(Paths.sound('menu-cancel'));
                 currentMenu = CurrentMenu.MAIN;
                     
                 hideSongsItems();
@@ -452,6 +495,31 @@ function postUpdate(elapsed)
         openSubState(controls.SWITCHMOD ? new ModSwitchMenu() : new EditorPicker());
     }
 
+}
+
+function handleTitleBehaviour(elapsed:Float)
+{
+    if(currentMenu != CurrentMenu.TITLE) return;
+
+    if(controls.ACCEPT)
+    {
+        FlxG.sound.play(Paths.sound('menu-accept-special'));
+
+        whiteBackground.alpha = 1;
+        FlxTween.tween(whiteBackground, {alpha: 0}, 0.65);
+        
+        FlxTween.tween(logo, {alpha: 0, y: logo.y - 45}, 0.8, {ease: FlxEase.quartOut});
+
+        currentMenu = CurrentMenu.MAIN;
+
+        new FlxTimer().start(0.5, function(tmr:FlxTimer)
+        {
+            FlxTween.tween(iconLeft, {x: 25}, 0.67, {ease: FlxEase.quartOut});
+            FlxTween.tween(iconRight, {x: FlxG.width - iconRight.width - 25}, 0.67, {ease: FlxEase.quartOut});
+
+            showMainItems();
+        });
+    }
 }
 
 var justOverlapedSongsStory:Bool = true;
@@ -589,6 +657,7 @@ function enterSongFreeplay()
         FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.67, {ease: FlxEase.quartIn});
         FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.67, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
+            characterIconTimer?.cancel();
 		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', false, false);
             FlxG.switchState(new PlayState());
         }});
@@ -612,6 +681,7 @@ function enterSongStory()
         FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.73, {ease: FlxEase.quartIn});
         FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
+            characterIconTimer?.cancel();
             PlayState.loadWeek(Week.loadWeek('taikoWeek', false), 'hard');
             FlxG.switchState(new PlayState());
         }});
@@ -662,7 +732,9 @@ function itemInteract(name:String)
             showFreeplayItems();
 
             changeCharacter(characterName, true);
-        case 'options': FlxG.switchState(new OptionsMenu());
+        case 'options':
+            characterIconTimer?.cancel();
+            FlxG.switchState(new OptionsMenu());
         default: 
     }
 }
