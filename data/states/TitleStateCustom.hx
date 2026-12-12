@@ -55,6 +55,13 @@ function create()
     bg.shader = koolShader;
     add(bg);
 
+    blackBackground = new FlxSprite();
+    blackBackground.makeGraphic(1500, 1000, 0xFF000000);
+    blackBackground.antialiasing = true;
+    blackBackground.screenCenter();
+    blackBackground.alpha = 0;
+    add(blackBackground);
+    
     initTitleState();
     initMainMenu();
     initSongsMenu();
@@ -203,13 +210,6 @@ var freeplayTexts:FlxSprite;
 var characterIcon:FlxSprite;
 function initFreeplayMenu()
 {
-    blackBackground = new FlxSprite();
-    blackBackground.makeGraphic(1500, 1000, 0xFF000000);
-    blackBackground.antialiasing = true;
-    blackBackground.screenCenter();
-    blackBackground.alpha = 0;
-    add(blackBackground);
-
     whiteBackground = new FlxSprite();
     whiteBackground.makeGraphic(1500, 1000, 0xFFFFFFFF);
     whiteBackground.antialiasing = true;
@@ -303,6 +303,8 @@ function postUpdate(elapsed)
     var targetItem:FlxSprite = getOverlappedItem();
     if(targetItem != null)
     {
+        if(currentStatus != CurrentStatus.ACTIVE) return;
+
         if(justOverlapped)
         {
             FlxG.sound.play(Paths.sound('menu-scroll'));
@@ -378,6 +380,7 @@ var storyItemScale:Float = 1;
 var freeplayItemScale:Float = 1;
 function handleSongsBehaviour(elapsed:Float)
 {
+    if(currentStatus != CurrentStatus.ACTIVE) return;
     if(currentMenu != CurrentMenu.SONGS) return;
 
     if(FlxG.mouse.overlaps(storyItem))
@@ -430,6 +433,7 @@ function handleSongsBehaviour(elapsed:Float)
 var freeplayTextsAngle:Float = 0;
 function handleFreeplayBehaviour(elapsed:Float)
 {
+    if(currentStatus != CurrentStatus.ACTIVE) return;
     if(currentMenu != CurrentMenu.FREEPLAY) return;
 
     if(controls.RIGHT_P)
@@ -453,6 +457,8 @@ function handleFreeplayBehaviour(elapsed:Float)
 public static var curSelectedFreeplay:Int = 0;
 function changeSelection(change:Int = 0)
 {
+    if(currentStatus != CurrentStatus.ACTIVE) return;
+
     if(change != 0) FlxG.sound.play(Paths.sound('menu-scroll'));
 
     trace('Changing selection... ' + change);
