@@ -36,22 +36,26 @@ function initMainMenu()
     koolShader.amount = 0.5;
 
     var bgColor = new FlxSprite();
-    bgColor.makeGraphic(FlxG.width, FlxG.height, 0xFFDEDEDE);
+    bgColor.makeGraphic(FlxG.width + 40, FlxG.height + 40, 0xFFDEDEDE);
+    bgColor.screenCenter();
     add(bgColor);
 
     var bg = new FlxSprite();
-    bg.makeGraphic(FlxG.width, FlxG.height, FlxColor.TRANSPARENT);
+    bg.makeGraphic(FlxG.width + 40, FlxG.height + 40, FlxColor.TRANSPARENT);
+    bg.screenCenter();
     bg.shader = koolShader;
     add(bg);
 
     poloUp = new FlxSprite();
     poloUp.loadGraphic(Paths.image('menus/main/polo'));
     poloUp.flipY = true;
+    poloUp.scrollFactor.set(0, 0);
     add(poloUp);
 
     poloDown = new FlxSprite();
     poloDown.loadGraphic(Paths.image('menus/main/polo'));
     poloDown.y = FlxG.height - poloDown.height;
+    poloDown.scrollFactor.set(0, 0);
     add(poloDown);
 
     selectedObj = new FlxSprite();
@@ -75,6 +79,7 @@ function initMainMenu()
     }
 }
 
+	var scrollMultiplier:Float = 3;
 function postUpdate(elapsed)
 {
     koolShader?.iTime += elapsed / 5;
@@ -97,6 +102,14 @@ function postUpdate(elapsed)
         }
     }
     */
+
+    final hudMousePos = FlxG.mouse.getScreenPosition(FlxG.cameras.list[FlxG.cameras.list.length - 1]);
+
+    var multX = (hudMousePos.x - (FlxG.width / 2)) / (FlxG.width / 2);
+    var multY = (hudMousePos.y - (FlxG.height / 2)) / (FlxG.height / 2);
+
+    FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, (multX * scrollMultiplier), elapsed * 10);
+    FlxG.camera.scroll.y = FlxMath.lerp(FlxG.camera.scroll.y, (multY * scrollMultiplier), elapsed * 10);
 
     var targetItem:FlxSprite = getOverlappedItem();
     if(targetItem != null)
