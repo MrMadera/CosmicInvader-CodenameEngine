@@ -391,6 +391,7 @@ function postUpdate(elapsed)
     if(controls.BACK)
     {
         if(currentStatus == CurrentStatus.INACTIVE) return;
+        FlxG.sound.play(Paths.sound('menu-cancel'));
 
         switch(currentMenu)
         {
@@ -550,7 +551,7 @@ function changeSelection(change:Int = 0)
 var songNames:Array<String> = [
     'ansky',
     'canopus',
-    'planet-collapse'
+    'planet collapse'
 ];
 function enterSongFreeplay()
 {
