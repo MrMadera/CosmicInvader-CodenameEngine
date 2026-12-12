@@ -1,5 +1,7 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <TextureAtlas imagePath="songs.png">
-<SubTexture name="songs_normal0000" x="0" y="0" width="588" height="112" frameX="0" frameY="0" frameWidth="580" frameHeight="104" />
-<SubTexture name="songs_select0000" x="0" y="112" width="588" height="112" frameX="0" frameY="0" frameWidth="580" frameHeight="104" />
+	<!-- Created with Adobe Animate version 22.0.2.168 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="songs_normal0000" x="50" y="50" width="580" height="104"/>
+	<SubTexture name="songs_select0000" x="50" y="204" width="580" height="104"/>
 </TextureAtlas>
