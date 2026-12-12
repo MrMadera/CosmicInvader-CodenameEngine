@@ -1,10 +1,11 @@
 {
+	"customValues": {},
+	"color": "#FFFFFF",
 	"opponentModeAllowed": true,
 	"icon": "face",
 	"difficulties": [
 		"Hard"
 	],
-	"color": "#FFFFFF",
 	"coopAllowed": true,
 	"stepsPerBeat": 4,
 	"displayName": "Ansky",
