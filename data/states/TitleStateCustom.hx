@@ -207,6 +207,7 @@ function initSongsMenu()
 
 var whiteBackground:FlxSprite;
 var blackBackground:FlxSprite;
+var pressCToChange:FlxText;
 var infoTab:FlxSprite;
 var infoTxt:FlxText;
 var characterRender:FlxSprite;
@@ -224,6 +225,15 @@ function initFreeplayMenu()
     whiteBackground.screenCenter();
     whiteBackground.alpha = 0;
     add(whiteBackground);
+
+    pressCToChange = new FlxText(70, 0, FlxG.width, 'Press C to change character');
+    pressCToChange.setFormat(Paths.font('GAU_pop_magic.ttf'), 24, 0xFFFFFFFF, "center");
+    pressCToChange.antialiasing = true;
+    pressCToChange.screenCenter();
+    pressCToChange.y = FlxG.height - pressCToChange.height - 90;
+    add(pressCToChange);
+
+    FlxTween.tween(pressCToChange, {y: pressCToChange.y - 15}, 1.8, {ease: FlxEase.smoothStepInOut, type: 4});
     
     infoTab = new FlxSprite();
     infoTab.loadGraphic(Paths.image('menus/freeplay/infoTab'));
@@ -292,12 +302,17 @@ function initFreeplayMenu()
         lights.alpha = 0;
         infoTab.alpha = 0;
         infoTxt.alpha = 0;
+        pressCToChange.alpha = 0;
         characterRender.alpha = 0;
         centerDisc.alpha = 0;
         wheel.alpha = 0;
         bluThing.alpha = 0;
         freeplayTexts.alpha = 0;
         characterIcon.alpha = 0;
+    }
+    else 
+    {
+        changeCharacter(characterName == 'bf' ? 'pico' : 'bf');
     }
 }
 
@@ -376,7 +391,7 @@ function postUpdate(elapsed)
     if(controls.BACK)
     {
         if(currentStatus == CurrentStatus.INACTIVE) return;
-        
+
         switch(currentMenu)
         {
             case CurrentMenu.FREEPLAY:
@@ -472,7 +487,7 @@ function handleSongsBehaviour(elapsed:Float)
 }
 
 var freeplayTextsAngle:Float = 0;
-static var characterName:String = 'bf';
+public static var characterName:String = 'bf';
 function handleFreeplayBehaviour(elapsed:Float)
 {
     if(currentStatus != CurrentStatus.ACTIVE) return;
@@ -721,6 +736,7 @@ function hideFreeplayItems()
     FlxTween.cancelTweensOf(characterRender);
     FlxTween.cancelTweensOf(infoTab);
     FlxTween.cancelTweensOf(infoTxt);
+    FlxTween.cancelTweensOf(pressCToChange);
 
     FlxTween.tween(lights, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(centerDisc, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
@@ -731,6 +747,7 @@ function hideFreeplayItems()
     FlxTween.tween(characterRender, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTab, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTxt, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(pressCToChange, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function showFreeplayItems()
