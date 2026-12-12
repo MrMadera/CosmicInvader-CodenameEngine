@@ -102,6 +102,7 @@ function initMainMenu()
 }
 
 var prevItem:FlxSprite;
+var justOverlapped:Bool = true;
 function postUpdate(elapsed)
 {
     koolShader?.iTime += elapsed / 5;
@@ -132,6 +133,12 @@ function postUpdate(elapsed)
     var targetItem:FlxSprite = getOverlappedItem();
     if(targetItem != null)
     {
+        if(justOverlapped)
+        {
+            FlxG.sound.play(Paths.sound('menu-scroll'));
+            justOverlapped = false;
+        }
+
         if(prevItem.ID != targetItem.ID)
         {
             prevItem = targetItem;
@@ -154,6 +161,7 @@ function postUpdate(elapsed)
     }
     else
     {
+        justOverlapped = true;
         selectedObj.alpha = FlxMath.lerp(selectedObj.alpha, 0, elapsed * 15);
 
         var mult:Float = FlxMath.lerp(selectedObj.scale.x, 0.8, elapsed * 14.5);
@@ -164,7 +172,7 @@ function postUpdate(elapsed)
 var iconTargetAngle:Float = 0;
 function iconsAngle(elapsed:Float)
 {
-    iconTargetAngle += elapsed;
+    iconTargetAngle += elapsed * 9;
 
     iconLeft.angle = FlxMath.lerp(iconLeft.angle, iconTargetAngle, elapsed * 6);
     iconRight.angle = FlxMath.lerp(iconRight.angle, -iconTargetAngle, elapsed * 6);
@@ -172,12 +180,19 @@ function iconsAngle(elapsed:Float)
 
 function itemInteract(name:String)
 {
-    switch(name)
+    FlxG.sound.play(Paths.sound('menu-accept'));
+    iconTargetAngle += 360;
+    
+    FlxG.camera.fade(0xFF000000, 1, null, true);
+    FlxTween.tween(FlxG.camera, {zoom: 1.2}, 1, {ease: FlxEase.quintIn, onComplete: function(twn:FlxTween)
     {
-        case 'songs': FlxG.switchState(new FreeplayState());
-        case 'options': FlxG.switchState(new OptionsMenu());
-        default: 
-    }
+        switch(name)
+        {
+            case 'songs': FlxG.switchState(new FreeplayState());
+            case 'options': FlxG.switchState(new OptionsMenu());
+            default: 
+        }
+    }});
 }
 
 var scrollMultiplier:Float = 3;
