@@ -6,6 +6,7 @@
 	<sprite x="-373.809520006415" scroll="0.3" sprite="planet3" y="-95.019619237209" type="none" name="sprite_9"/>
 	<sprite x="1074.06909506052" scroll="0.5" sprite="planet2" y="-91.1223299595126" type="none" name="sprite_8"/>
 	<sprite x="-1121.19522033829" sprite="reflect" y="-185.79806508463" type="none" name="sprite_5"/>
+	<sprite x="-1141.6499380129" scroll="0.75" sprite="bitfloat" y="134.87461704925" type="none" scale="0.500336912675329" name="sprite_12"/>
 	<sprite x="-1127.6020196046" sprite="main" y="-345.96879380178" type="none" name="sprite_3"/>
 	<girlfriend scale="1" x="496" scroll="1" y="325"/>
 	<sprite x="-118.226892457611" sprite="alien" y="340.62091635592" type="beat" name="sprite_11"/>
