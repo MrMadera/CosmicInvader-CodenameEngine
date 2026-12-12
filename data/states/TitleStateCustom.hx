@@ -1,6 +1,7 @@
 import funkin.options.OptionsMenu;
 import openfl.display.BlendMode;
 import funkin.backend.week.Week;
+import funkin.editors.EditorPicker;
 
 enum CurrentStatus
 {
@@ -371,6 +372,12 @@ function postUpdate(elapsed)
                 showMainItems();
             
         }
+    }
+
+    if (FlxG.keys.justPressed.SEVEN) {
+        persistentUpdate = false;
+        persistentDraw = true;
+        openSubState(new EditorPicker());
     }
 }
 
