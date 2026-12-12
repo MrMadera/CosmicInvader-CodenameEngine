@@ -46,6 +46,9 @@ function create()
     }
     currentStatus = CurrentStatus.ACTIVE;
 
+    FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+    FlxG.sound.music.fadeIn(2, 0, 0.55);
+
     koolShader = new CustomShader('liquid');
     koolShader.iTime = 0;
     koolShader.amount = 0.5;
@@ -570,7 +573,8 @@ function enterSongFreeplay()
     if(currentStatus != CurrentStatus.ACTIVE) return;
     
     currentStatus = CurrentStatus.INACTIVE;
-    FlxG.sound.play(Paths.sound('menu-accept'));
+    FlxG.sound.play(Paths.sound('menu-accept-special'));
+    FlxG.sound.music.fadeOut(0.45);
     
     blackBackground.alpha = 0.45;
     whiteBackground.alpha = 1;
