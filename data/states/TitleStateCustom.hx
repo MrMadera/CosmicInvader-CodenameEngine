@@ -1,15 +1,37 @@
 import funkin.options.OptionsMenu;
+import openfl.display.BlendMode;
+
+enum CurrentStatus
+{
+    ACTIVE;
+    INACTIVE;
+}
 
 enum CurrentMenu
 {
     TITLE;
-    MAIN_MENU;
+    MAIN;
+    FREEPLAY;
 }
 
+var currentMenu:CurrentMenu;
+var currentStatus:CurrentStatus;
+var blackBackgroundTOP:FlxSprite;
 function create()
 {
+    currentMenu = CurrentMenu.MAIN;
+    currentStatus = CurrentStatus.ACTIVE;
+
     initTitleState();
     initMainMenu();
+    initFreeplayMenu();
+
+    blackBackgroundTOP = new FlxSprite();
+    blackBackgroundTOP.makeGraphic(1500, 1000, 0xFF000000);
+    blackBackgroundTOP.antialiasing = true;
+    blackBackgroundTOP.screenCenter();
+    blackBackgroundTOP.alpha = 0;
+    add(blackBackgroundTOP);
 }
 
 function initTitleState()
@@ -22,7 +44,7 @@ var mainMenuItems:Array<String> = [
     'credits',
     'options'
 ];
-var mainMenuItemsGrp:FlxTypedGroup<FlxSprite>;
+var mainMenuItemsGrp:FlxTypedGroup<MainMenuObj>;
 
 var poloUp:FlxSprite;
 var poloDown:FlxSprite;
@@ -69,17 +91,18 @@ function initMainMenu()
     selectedObj.color = 0xFF00FFFF;
     add(selectedObj);
 
-    mainMenuItemsGrp = new FlxTypedGroup<FlxSprite>();
+    mainMenuItemsGrp = new FlxTypedGroup<MainMenuObj>();
     add(mainMenuItemsGrp);
 
     for(num => item in mainMenuItems)
     {
-        var obj = new FlxSprite(40 + (320 * num), 130 + (170 * num));
+        var obj = new MainMenuObj(40 + (320 * num), 130 + (170 * num));
         obj.frames = Paths.getSparrowAtlas('menus/main/' + item);
         obj.animation.addByPrefix('idle', item + '_normal', 24, false);
         obj.animation.addByPrefix('select', item + '_select', 24, false);
         obj.animation.play('idle', true);
         obj.ID = num;
+        obj.oY = obj.y;
         obj.antialiasing = true;
         mainMenuItemsGrp.add(obj);
     }
@@ -101,7 +124,81 @@ function initMainMenu()
     add(iconLeft);
 }
 
-var prevItem:FlxSprite;
+var whiteBackground:FlxSprite;
+var blackBackground:FlxSprite;
+var lights:FlxSprite;
+var centerDisc:FlxSprite;
+var bluThing:FlxSprite;
+var wheel:FlxSprite;
+var freeplayTexts:FlxSprite;
+var characterIcon:FlxSprite;
+function initFreeplayMenu()
+{
+    blackBackground = new FlxSprite();
+    blackBackground.makeGraphic(1500, 1000, 0xFF000000);
+    blackBackground.antialiasing = true;
+    blackBackground.screenCenter();
+    blackBackground.alpha = 0;
+    add(blackBackground);
+
+    whiteBackground = new FlxSprite();
+    whiteBackground.makeGraphic(1500, 1000, 0xFFFFFFFF);
+    whiteBackground.antialiasing = true;
+    whiteBackground.screenCenter();
+    whiteBackground.alpha = 0;
+    add(whiteBackground);
+
+    lights = new FlxSprite();
+    lights.loadGraphic(Paths.image('menus/freeplay/lights'));
+    lights.antialiasing = true;
+    lights.screenCenter();
+    lights.alpha = 0;
+    add(lights);
+
+    centerDisc = new FlxSprite();
+    centerDisc.loadGraphic(Paths.image('menus/freeplay/disk'));
+    centerDisc.antialiasing = true;
+    centerDisc.screenCenter();
+    centerDisc.alpha = 0;
+    add(centerDisc);
+
+    wheel = new FlxSprite();
+    wheel.loadGraphic(Paths.image('menus/freeplay/wheel'));
+    wheel.antialiasing = true;
+    wheel.screenCenter();
+    wheel.alpha = 0;
+    add(wheel);
+
+    bluThing = new FlxSprite();
+    bluThing.loadGraphic(Paths.image('menus/freeplay/bluthing'));
+    bluThing.antialiasing = true;
+    bluThing.screenCenter();
+    bluThing.alpha = 0;
+    add(bluThing);
+
+    freeplayTexts = new FlxSprite();
+    freeplayTexts.loadGraphic(Paths.image('menus/freeplay/texts'));
+    freeplayTexts.antialiasing = true;
+    freeplayTexts.screenCenter();
+    freeplayTexts.blend = BlendMode.MULTIPLY;
+    freeplayTexts.alpha = 0.8;
+    freeplayTexts.alpha = 0;
+    add(freeplayTexts);
+
+    characterIcon = new FlxSprite();
+    characterIcon.frames = Paths.getSparrowAtlas('menus/freeplay/icons/bf');
+    characterIcon.animation.addByPrefix('idle', 'idle', 24, false);
+    characterIcon.animation.addByPrefix('confirm', 'confirm', 24, false);
+    characterIcon.animation.play('idle', true);
+    characterIcon.scale.set(4, 4);
+    characterIcon.updateHitbox();
+    characterIcon.antialiasing = false;
+    characterIcon.screenCenter();
+    characterIcon.alpha = 0;
+    add(characterIcon);
+}
+
+var prevItem:MainMenuObj;
 var justOverlapped:Bool = true;
 function postUpdate(elapsed)
 {
@@ -167,6 +264,86 @@ function postUpdate(elapsed)
         var mult:Float = FlxMath.lerp(selectedObj.scale.x, 0.8, elapsed * 14.5);
         selectedObj.scale.set(mult, mult);
     }
+
+    handleFreeplayBehaviour(elapsed);
+
+    if(controls.BACK)
+    {
+        switch(currentMenu)
+        {
+            case CurrentMenu.FREEPLAY:
+                currentMenu = CurrentMenu.MAIN;
+
+                hideFreeplayItems();
+                showMainItems();
+        }
+    }
+}
+
+var freeplayTextsAngle:Float = 0;
+function handleFreeplayBehaviour(elapsed:Float)
+{
+    if(currentMenu != CurrentMenu.FREEPLAY) return;
+
+    if(controls.RIGHT_P)
+    {
+        changeSelection(1);
+    }
+
+    if(controls.LEFT_P)
+    {
+        changeSelection(-1);
+    }
+
+    if(controls.ACCEPT)
+    {
+        enterSongFreeplay();
+    }
+
+    freeplayTexts.angle = FlxMath.lerp(freeplayTexts.angle, freeplayTextsAngle, elapsed * 10);
+}
+
+var curSelectedFreeplay:Int = 0;
+function changeSelection(change:Int = 0)
+{
+    trace('Changing selection... ' + change);
+    switch(currentMenu)
+    {
+        case CurrentMenu.FREEPLAY:
+            curSelectedFreeplay = FlxMath.wrap(curSelectedFreeplay + change, 0, 2);
+            if(change > 0) freeplayTextsAngle += 120;
+            else if(change < 0) freeplayTextsAngle -= 120;
+
+        default:
+    }
+}
+
+var songNames:Array<String> = [
+    'ansky',
+    'canopus',
+    'planet-collapse'
+];
+function enterSongFreeplay()
+{
+    if(currentStatus != CurrentStatus.ACTIVE) return;
+    
+    currentStatus = CurrentStatus.INACTIVE;
+    FlxG.sound.play(Paths.sound('menu-accept'));
+    
+    blackBackground.alpha = 0.45;
+    whiteBackground.alpha = 1;
+
+    FlxTween.tween(whiteBackground, {alpha: 0}, 1.3);
+
+    new FlxTimer().start(0.9, function(tmr:FlxTimer)
+    {
+        FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.8, {ease: FlxEase.quartIn});
+        FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
+        {
+		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', '', false, false);
+            FlxG.switchState(new PlayState());
+        }});
+    });
 }
 
 var iconTargetAngle:Float = 0;
@@ -176,23 +353,28 @@ function iconsAngle(elapsed:Float)
 
     iconLeft.angle = FlxMath.lerp(iconLeft.angle, iconTargetAngle, elapsed * 6);
     iconRight.angle = FlxMath.lerp(iconRight.angle, -iconTargetAngle, elapsed * 6);
+    centerDisc.angle = FlxMath.lerp(centerDisc.angle, iconTargetAngle * 1.2, elapsed * 6);
 }
 
 function itemInteract(name:String)
 {
     FlxG.sound.play(Paths.sound('menu-accept'));
     iconTargetAngle += 360;
-    
-    FlxG.camera.fade(0xFF000000, 1, null, true);
-    FlxTween.tween(FlxG.camera, {zoom: 1.2}, 1, {ease: FlxEase.quintIn, onComplete: function(twn:FlxTween)
+
+    switch(name)
     {
-        switch(name)
-        {
-            case 'songs': FlxG.switchState(new FreeplayState());
-            case 'options': FlxG.switchState(new OptionsMenu());
-            default: 
-        }
-    }});
+        case 'songs': 
+            //FlxG.switchState(new FreeplayState());
+            currentMenu = CurrentMenu.FREEPLAY;
+
+            FlxTween.tween(iconLeft, {x: -iconLeft.width}, 0.6, {ease: FlxEase.quartOut});
+            FlxTween.tween(iconRight, {x: FlxG.width}, 0.6, {ease: FlxEase.quartOut});
+
+            hideMainItems();
+            showFreeplayItems();
+        case 'options': FlxG.switchState(new OptionsMenu());
+        default: 
+    }
 }
 
 var scrollMultiplier:Float = 3;
@@ -209,6 +391,8 @@ function scrollBehaviour(elapsed:Float)
 
 function getOverlappedItem():FlxSprite
 {
+    if(currentMenu != CurrentMenu.MAIN) return null;
+
     for(item in mainMenuItemsGrp)
     {
         // i will also update the anims here cuz im lazy
@@ -223,4 +407,49 @@ function getOverlappedItem():FlxSprite
         }
     }
     return null;
+}
+
+function showMainItems()
+{
+    for(item in mainMenuItemsGrp)
+    {
+        FlxTween.tween(item, {alpha: 1, y: item.oY}, 0.65, {ease: FlxEase.quartOut});
+    }
+}
+
+function hideMainItems()
+{
+    for(item in mainMenuItemsGrp)
+    {
+        FlxTween.tween(item, {alpha: 0, y: item.oY - 10}, 0.65, {ease: FlxEase.quartOut});
+    }
+}
+
+function hideFreeplayItems()
+{
+    FlxTween.tween(lights, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(centerDisc, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(wheel, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(bluThing, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(freeplayTexts, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(characterIcon, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+}
+
+function showFreeplayItems()
+{
+    FlxTween.tween(lights, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(centerDisc, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(wheel, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(bluThing, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(freeplayTexts, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(characterIcon, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+}
+
+class MainMenuObj extends FlxSprite
+{
+    public var oY:Float = 0;
+    public function new(x:Float = 0, y:Float = 0)
+    {
+        super(x, y);
+    }
 }
