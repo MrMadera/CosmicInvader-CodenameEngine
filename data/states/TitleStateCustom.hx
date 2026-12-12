@@ -312,7 +312,7 @@ function initFreeplayMenu()
     }
     else 
     {
-        changeCharacter(characterName == 'bf' ? 'pico' : 'bf');
+        changeCharacter(characterName, true);
     }
 }
 
