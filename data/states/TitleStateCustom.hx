@@ -171,8 +171,8 @@ function initMainMenu()
         {
             item.alpha = 0;
         }
-        iconRight.alpha = 0;
-        iconLeft.alpha = 0;
+        iconRight.x = FlxG.width + 20;
+        iconLeft.x = -iconLeft.width - 20;
     }
 }
 
@@ -250,7 +250,7 @@ function initFreeplayMenu()
     add(infoTab);
 
     infoTxt = new FlxText(70, infoTab.y + 10, infoTab.width - 10, 'Song');
-    infoTxt.setFormat(Paths.font('GAU_pop_magic.ttf'), 22, 0xFFFFFFFF, "center");
+    infoTxt.setFormat(Paths.font('GAU_pop_magic.ttf'), 20, 0xFFFFFFFF, "center");
     infoTxt.antialiasing = true;
     add(infoTxt);
 
@@ -561,7 +561,7 @@ function changeSelection(change:Int = 0)
     var saveData = FunkinSave.getSongHighscore(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', []);
     var score = saveData.score;
 
-    infoTxt.text = '- ' + songNames[curSelectedFreeplay] + ' -\n\nCloudyWave\n\nScore: ' + score;
+    infoTxt.text = '- ' + songNames[curSelectedFreeplay].toUpperCase() + ' -\n\nCloudyWave\n\nScore: ' + score;
 }
 
 var songNames:Array<String> = [
@@ -848,7 +848,7 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
     var saveData = FunkinSave.getSongHighscore(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', []);
     var score = saveData.score;
 
-    infoTxt.text = '- ' + songNames[curSelectedFreeplay] + ' -\n\nCloudyWave\n\nScore: ' + score;
+    infoTxt.text = '- ' + songNames[curSelectedFreeplay].toUpperCase() + ' -\n\nCloudyWave\n\nScore: ' + score;
 
     if(currentMenu == CurrentMenu.FREEPLAY)
     {
