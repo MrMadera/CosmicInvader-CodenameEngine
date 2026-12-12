@@ -24,8 +24,26 @@ var mainMenuItemsGrp:FlxTypedGroup<FlxSprite>;
 
 var poloUp:FlxSprite;
 var poloDown:FlxSprite;
+
+var selectedObj:FlxSprite;
+var selectedObjOffset:Array<Float> = [-8, -8];
+
+var koolShader:CustomShader;
 function initMainMenu()
 {
+    koolShader = new CustomShader('liquid');
+    koolShader.iTime = 0;
+    koolShader.amount = 0.5;
+
+    var bgColor = new FlxSprite();
+    bgColor.makeGraphic(FlxG.width, FlxG.height, 0xFFDEDEDE);
+    add(bgColor);
+
+    var bg = new FlxSprite();
+    bg.makeGraphic(FlxG.width, FlxG.height, FlxColor.TRANSPARENT);
+    bg.shader = koolShader;
+    add(bg);
+
     poloUp = new FlxSprite();
     poloUp.loadGraphic(Paths.image('menus/main/polo'));
     poloUp.flipY = true;
@@ -35,6 +53,11 @@ function initMainMenu()
     poloDown.loadGraphic(Paths.image('menus/main/polo'));
     poloDown.y = FlxG.height - poloDown.height;
     add(poloDown);
+
+    selectedObj = new FlxSprite();
+    selectedObj.loadGraphic(Paths.image('menus/main/selectCapsule'));
+    selectedObj.antialiasing = true;
+    add(selectedObj);
 
     mainMenuItemsGrp = new FlxTypedGroup<FlxSprite>();
     add(mainMenuItemsGrp);
@@ -47,6 +70,67 @@ function initMainMenu()
         obj.animation.addByPrefix('select', item + '_select', 24, false);
         obj.animation.play('idle', true);
         obj.antialiasing = true;
-        add(obj);
+        mainMenuItemsGrp.add(obj);
     }
+}
+
+function postUpdate(elapsed)
+{
+    koolShader?.iTime += elapsed / 5;
+    /*
+    for(item in mainMenuItemsGrp)
+    {
+        var hudMousePos = FlxG.mouse.getScreenPosition();
+        if(FlxG.mouse.overlaps(item))
+        {
+            item.animation.play('select');
+            
+            selectedObj.setPosition(item.x, item.y);
+            selectedObj.alpha = FlxMath.lerp(selectedObj.alpha, 1, elapsed * 11);
+            break;
+        }
+        else
+        {
+            item.animation.play('idle');
+            selectedObj.alpha = FlxMath.lerp(selectedObj.alpha, 0, elapsed * 11);
+        }
+    }
+    */
+
+    var targetItem:FlxSprite = getOverlappedItem();
+    if(targetItem != null)
+    {
+        targetItem.animation.play('select');
+        
+        selectedObj.setPosition(targetItem.x + selectedObjOffset[0], targetItem.y + selectedObjOffset[1]);
+        selectedObj.alpha = FlxMath.lerp(selectedObj.alpha, 1, elapsed * 15);
+
+        var mult:Float = FlxMath.lerp(selectedObj.scale.x, 1, elapsed * 14.5);
+        selectedObj.scale.set(mult, mult);
+    }
+    else
+    {
+        selectedObj.alpha = FlxMath.lerp(selectedObj.alpha, 0, elapsed * 15);
+
+        var mult:Float = FlxMath.lerp(selectedObj.scale.x, 0.8, elapsed * 14.5);
+        selectedObj.scale.set(mult, mult);
+    }
+}
+
+function getOverlappedItem():FlxSprite
+{
+    for(item in mainMenuItemsGrp)
+    {
+        // i will also update the anims here cuz im lazy
+        if(FlxG.mouse.overlaps(item)) 
+        {
+            item.animation.play('select');
+            return item;
+        }
+        else
+        {
+            item.animation.play('idle');
+        }
+    }
+    return null;
 }
