@@ -1,3 +1,5 @@
+import funkin.options.OptionsMenu;
+
 enum CurrentMenu
 {
     TITLE;
@@ -74,15 +76,16 @@ function initMainMenu()
         obj.animation.addByPrefix('idle', item + '_normal', 24, false);
         obj.animation.addByPrefix('select', item + '_select', 24, false);
         obj.animation.play('idle', true);
+        obj.ID = num;
         obj.antialiasing = true;
         mainMenuItemsGrp.add(obj);
     }
 }
 
-	var scrollMultiplier:Float = 3;
 function postUpdate(elapsed)
 {
     koolShader?.iTime += elapsed / 5;
+
     /*
     for(item in mainMenuItemsGrp)
     {
@@ -103,13 +106,7 @@ function postUpdate(elapsed)
     }
     */
 
-    final hudMousePos = FlxG.mouse.getScreenPosition(FlxG.cameras.list[FlxG.cameras.list.length - 1]);
-
-    var multX = (hudMousePos.x - (FlxG.width / 2)) / (FlxG.width / 2);
-    var multY = (hudMousePos.y - (FlxG.height / 2)) / (FlxG.height / 2);
-
-    FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, (multX * scrollMultiplier), elapsed * 10);
-    FlxG.camera.scroll.y = FlxMath.lerp(FlxG.camera.scroll.y, (multY * scrollMultiplier), elapsed * 10);
+    scrollBehaviour(elapsed);
 
     var targetItem:FlxSprite = getOverlappedItem();
     if(targetItem != null)
@@ -121,6 +118,11 @@ function postUpdate(elapsed)
 
         var mult:Float = FlxMath.lerp(selectedObj.scale.x, 1, elapsed * 14.5);
         selectedObj.scale.set(mult, mult);
+
+        if(FlxG.mouse.justPressed)
+        {
+            itemInteract(mainMenuItems[targetItem.ID]);
+        }
     }
     else
     {
@@ -129,6 +131,28 @@ function postUpdate(elapsed)
         var mult:Float = FlxMath.lerp(selectedObj.scale.x, 0.8, elapsed * 14.5);
         selectedObj.scale.set(mult, mult);
     }
+}
+
+function itemInteract(name:String)
+{
+    switch(name)
+    {
+        case 'songs': FlxG.switchState(new FreeplayState());
+        case 'options': FlxG.switchState(new OptionsMenu());
+        default: 
+    }
+}
+
+var scrollMultiplier:Float = 3;
+function scrollBehaviour(elapsed:Float)
+{
+    final hudMousePos = FlxG.mouse.getScreenPosition(FlxG.cameras.list[FlxG.cameras.list.length - 1]);
+
+    var multX = (hudMousePos.x - (FlxG.width / 2)) / (FlxG.width / 2);
+    var multY = (hudMousePos.y - (FlxG.height / 2)) / (FlxG.height / 2);
+
+    FlxG.camera.scroll.x = FlxMath.lerp(FlxG.camera.scroll.x, (multX * scrollMultiplier), elapsed * 10);
+    FlxG.camera.scroll.y = FlxMath.lerp(FlxG.camera.scroll.y, (multY * scrollMultiplier), elapsed * 10);
 }
 
 function getOverlappedItem():FlxSprite
