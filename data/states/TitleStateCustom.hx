@@ -11,6 +11,7 @@ enum CurrentMenu
 {
     TITLE;
     MAIN;
+    SONGS;
     FREEPLAY;
 }
 
@@ -52,6 +53,7 @@ function create()
 
     initTitleState();
     initMainMenu();
+    initSongsMenu();
     initFreeplayMenu();
 
     blackBackgroundTOP = new FlxSprite();
@@ -148,6 +150,33 @@ function initMainMenu()
         }
         iconRight.alpha = 0;
         iconLeft.alpha = 0;
+    }
+}
+
+var storyItem:FlxSprite;
+var freeplayItem:FlxSprite;
+function initSongsMenu()
+{
+    storyItem = new FlxSprite();
+    storyItem.loadGraphic(Paths.image('menus/songs/story'));
+    storyItem.screenCenter();
+    storyItem.y += 100;
+    storyItem.x += -140;
+    storyItem.antialiasing = true;
+    add(storyItem);
+
+    freeplayItem = new FlxSprite();
+    freeplayItem.loadGraphic(Paths.image('menus/songs/freeplay'));
+    freeplayItem.screenCenter();
+    freeplayItem.y += 100;
+    freeplayItem.x += 140;
+    freeplayItem.antialiasing = true;
+    add(freeplayItem);
+
+    if(currentMenu != CurrentMenu.SONGS)
+    {
+        storyItem.alpha = 0;
+        freeplayItem.alpha = 0;
     }
 }
 
@@ -296,6 +325,7 @@ function postUpdate(elapsed)
         selectedObj.scale.set(mult, mult);
     }
 
+    handleSongsBehaviour(elapsed);
     handleFreeplayBehaviour(elapsed);
 
     if(controls.BACK)
@@ -303,12 +333,79 @@ function postUpdate(elapsed)
         switch(currentMenu)
         {
             case CurrentMenu.FREEPLAY:
-                currentMenu = CurrentMenu.MAIN;
+                currentMenu = CurrentMenu.SONGS;
 
                 hideFreeplayItems();
+                showSongsItems();
+                showMainItems([1, 2]);
+            case CurrentMenu.SONGS:
+                currentMenu = CurrentMenu.MAIN;
+                    
+                var songsItem = mainMenuItemsGrp.members[0];
+                if(songsItem != null)
+                {
+                    FlxTween.tween(songsItem, {x: 40}, 0.6, {ease: FlxEase.quartOut});
+                }
+                hideSongsItems();
                 showMainItems();
+            
         }
     }
+}
+
+var justOverlapedSongsStory:Bool = true;
+var justOverlapedSongsFreeplay:Bool = true;
+var storyItemScale:Float = 1;
+var freeplayItemScale:Float = 1;
+function handleSongsBehaviour(elapsed:Float)
+{
+    if(currentMenu != CurrentMenu.SONGS) return;
+
+    if(FlxG.mouse.overlaps(storyItem))
+    {
+        if(justOverlapedSongsStory)
+        {
+            justOverlapedSongsStory = false;
+            FlxG.sound.play(Paths.sound('menu-scroll'));
+        }
+
+        storyItemScale = 1.05;
+        if(FlxG.mouse.justPressed)
+        {
+
+        }
+    }
+    else
+    {
+        justOverlapedSongsStory = true;
+        storyItemScale = 1;
+    }
+
+    if(FlxG.mouse.overlaps(freeplayItem))
+    {
+        if(justOverlapedSongsFreeplay)
+        {
+            justOverlapedSongsFreeplay = false;
+            FlxG.sound.play(Paths.sound('menu-scroll'));
+        }
+
+        freeplayItemScale = 1.05;
+        if(FlxG.mouse.justPressed)
+        {
+            itemInteract('freeplay');
+        }
+    }
+    else
+    {
+        justOverlapedSongsFreeplay = true;
+        freeplayItemScale = 1;
+    }
+
+    var storyMult = FlxMath.lerp(storyItem.scale.x, storyItemScale, elapsed * 10);
+    storyItem.scale.set(storyMult, storyMult);
+
+    var freeplayMult = FlxMath.lerp(freeplayItem.scale.x, freeplayItemScale, elapsed * 10);
+    freeplayItem.scale.set(freeplayMult, freeplayMult);
 }
 
 var freeplayTextsAngle:Float = 0;
@@ -398,12 +495,25 @@ function itemInteract(name:String)
     {
         case 'songs': 
             //FlxG.switchState(new FreeplayState());
+            currentMenu = CurrentMenu.SONGS;
+
+            FlxTween.tween(iconLeft, {x: -iconLeft.width - 20}, 0.6, {ease: FlxEase.quartOut});
+            FlxTween.tween(iconRight, {x: FlxG.width + 20}, 0.6, {ease: FlxEase.quartOut});
+
+            hideMainItems([0]);
+            showSongsItems();
+
+            var songsItem = mainMenuItemsGrp.members[0];
+            if(songsItem != null)
+            {
+                FlxTween.tween(songsItem, {x: FlxG.width / 2 - songsItem.width / 2}, 0.6, {ease: FlxEase.quartOut});
+                songsItem.animation.play('idle', true);
+            }
+        case 'freeplay':
             currentMenu = CurrentMenu.FREEPLAY;
 
-            FlxTween.tween(iconLeft, {x: -iconLeft.width}, 0.6, {ease: FlxEase.quartOut});
-            FlxTween.tween(iconRight, {x: FlxG.width}, 0.6, {ease: FlxEase.quartOut});
-
             hideMainItems();
+            hideSongsItems();
             showFreeplayItems();
         case 'options': FlxG.switchState(new OptionsMenu());
         default: 
@@ -442,20 +552,50 @@ function getOverlappedItem():FlxSprite
     return null;
 }
 
-function showMainItems()
+function showMainItems(excludeItemWithID:Array<Int> = [])
 {
     for(item in mainMenuItemsGrp)
     {
+        if(excludeItemWithID != null)
+        {
+            var exclude:Bool = false;
+            for(id in excludeItemWithID)
+            {
+                if(item.ID == id) exclude = true;
+            }
+            if(exclude) continue;
+        }
         FlxTween.tween(item, {alpha: 1, y: item.oY}, 0.65, {ease: FlxEase.quartOut});
     }
 }
 
-function hideMainItems()
+function hideMainItems(excludeItemWithID:Array<Int> = [])
 {
     for(item in mainMenuItemsGrp)
     {
+        if(excludeItemWithID != null)
+        {
+            var exclude:Bool = false;
+            for(id in excludeItemWithID)
+            {
+                if(item.ID == id) exclude = true;
+            }
+            if(exclude) continue;
+        }
         FlxTween.tween(item, {alpha: 0, y: item.oY - 10}, 0.65, {ease: FlxEase.quartOut});
     }
+}
+
+function showSongsItems()
+{
+    FlxTween.tween(storyItem, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(freeplayItem, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+}
+
+function hideSongsItems()
+{
+    FlxTween.tween(storyItem, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(freeplayItem, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function hideFreeplayItems()
