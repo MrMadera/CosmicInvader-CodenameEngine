@@ -4,6 +4,9 @@ import funkin.backend.week.Week;
 import funkin.editors.EditorPicker;
 import funkin.savedata.FunkinSave;
 
+var wiggleShader:CustomShader = new CustomShader('boiling');
+var boilingTime:Float = 0;
+
 enum CurrentStatus
 {
     ACTIVE;
@@ -247,11 +250,17 @@ function initFreeplayMenu()
     infoTxt.antialiasing = true;
     add(infoTxt);
 
+    boilingTime = FlxG.random.float(-100, 100);
+    wiggleShader.uInterval = 0.3;
+    wiggleShader.uStrength = 0.004;
+    wiggleShader.iTime = boilingTime;
+
     characterRender = new FlxSprite();
     characterRender.loadGraphic(Paths.image('menus/freeplay/bf'));
     characterRender.screenCenter();
     characterRender.antialiasing = true;
     characterRender.x = FlxG.width - characterRender.width + 150;
+    characterRender.shader = wiggleShader;
     add(characterRender);
 
     lights = new FlxSprite();
@@ -321,6 +330,9 @@ var justOverlapped:Bool = true;
 function postUpdate(elapsed)
 {
     koolShader?.iTime += elapsed / 5;
+
+    boilingTime += elapsed;
+    wiggleShader.iTime = boilingTime;
 
     /*
     for(item in mainMenuItemsGrp)
