@@ -30,6 +30,9 @@ var poloDown:FlxSprite;
 var selectedObj:FlxSprite;
 var selectedObjOffset:Array<Float> = [-6, -6];
 
+var iconRight:FlxSprite;
+var iconLeft:FlxSprite;
+
 var koolShader:CustomShader;
 function initMainMenu()
 {
@@ -80,8 +83,25 @@ function initMainMenu()
         obj.antialiasing = true;
         mainMenuItemsGrp.add(obj);
     }
+
+    prevItem = mainMenuItemsGrp.members[0];
+
+    iconRight = new FlxSprite();
+    iconRight.loadGraphic(Paths.image('menus/main/songsIcon'));
+    iconRight.antialiasing = true;
+    iconRight.x = FlxG.width - iconRight.width - 25;
+    iconRight.y = poloUp.y + poloUp.height + 25;
+    add(iconRight);
+    
+    iconLeft = new FlxSprite();
+    iconLeft.loadGraphic(Paths.image('menus/main/songsIcon'));
+    iconLeft.antialiasing = true;
+    iconLeft.x = 25;
+    iconLeft.y = poloDown.y - iconLeft.height - 25;
+    add(iconLeft);
 }
 
+var prevItem:FlxSprite;
 function postUpdate(elapsed)
 {
     koolShader?.iTime += elapsed / 5;
@@ -107,10 +127,18 @@ function postUpdate(elapsed)
     */
 
     scrollBehaviour(elapsed);
+    iconsAngle(elapsed);
 
     var targetItem:FlxSprite = getOverlappedItem();
     if(targetItem != null)
     {
+        if(prevItem.ID != targetItem.ID)
+        {
+            prevItem = targetItem;
+            iconTargetAngle += 360;
+            iconRight.loadGraphic(Paths.image('menus/main/' + mainMenuItems[targetItem.ID] + 'Icon'));
+            iconLeft.loadGraphic(Paths.image('menus/main/' + mainMenuItems[targetItem.ID] + 'Icon'));
+        }
         targetItem.animation.play('select');
         
         selectedObj.setPosition(targetItem.x + selectedObjOffset[0], targetItem.y + selectedObjOffset[1]);
@@ -131,6 +159,15 @@ function postUpdate(elapsed)
         var mult:Float = FlxMath.lerp(selectedObj.scale.x, 0.8, elapsed * 14.5);
         selectedObj.scale.set(mult, mult);
     }
+}
+
+var iconTargetAngle:Float = 0;
+function iconsAngle(elapsed:Float)
+{
+    iconTargetAngle += elapsed;
+
+    iconLeft.angle = FlxMath.lerp(iconLeft.angle, iconTargetAngle, elapsed * 6);
+    iconRight.angle = FlxMath.lerp(iconRight.angle, -iconTargetAngle, elapsed * 6);
 }
 
 function itemInteract(name:String)
