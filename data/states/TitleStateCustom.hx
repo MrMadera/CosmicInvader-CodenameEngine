@@ -335,6 +335,12 @@ function postUpdate(elapsed)
             case CurrentMenu.FREEPLAY:
                 currentMenu = CurrentMenu.SONGS;
 
+                var songsItem = mainMenuItemsGrp.members[0];
+                if(songsItem != null)
+                {
+                    songsItem.x = FlxG.width / 2 - songsItem.width / 2;
+                }
+
                 hideFreeplayItems();
                 showSongsItems();
                 showMainItems([1, 2]);
@@ -463,11 +469,11 @@ function enterSongFreeplay()
     blackBackground.alpha = 0.45;
     whiteBackground.alpha = 1;
 
-    FlxTween.tween(whiteBackground, {alpha: 0}, 1.3);
+    FlxTween.tween(whiteBackground, {alpha: 0}, 0.67);
 
-    new FlxTimer().start(0.9, function(tmr:FlxTimer)
+    new FlxTimer().start(0.54, function(tmr:FlxTimer)
     {
-        FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.8, {ease: FlxEase.quartIn});
+        FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.73, {ease: FlxEase.quartIn});
         FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
 		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', '', false, false);
