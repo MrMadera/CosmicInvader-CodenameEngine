@@ -1,5 +1,6 @@
 import funkin.options.OptionsMenu;
 import openfl.display.BlendMode;
+import funkin.backend.week.Week;
 
 enum CurrentStatus
 {
@@ -378,7 +379,7 @@ function handleSongsBehaviour(elapsed:Float)
         storyItemScale = 1.05;
         if(FlxG.mouse.justPressed)
         {
-
+            enterSongStory();
         }
     }
     else
@@ -459,7 +460,7 @@ var songNames:Array<String> = [
     'canopus',
     'planet-collapse'
 ];
-function enterSongFreeplay()
+function enterSongFreplay()
 {
     if(currentStatus != CurrentStatus.ACTIVE) return;
     
@@ -477,6 +478,29 @@ function enterSongFreeplay()
         FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
 		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', '', false, false);
+            FlxG.switchState(new PlayState());
+        }});
+    });
+}
+
+function enterSongStory()
+{
+    if(currentStatus != CurrentStatus.ACTIVE) return;
+    
+    currentStatus = CurrentStatus.INACTIVE;
+    FlxG.sound.play(Paths.sound('menu-accept'));
+    
+    blackBackground.alpha = 0.45;
+    whiteBackground.alpha = 1;
+
+    FlxTween.tween(whiteBackground, {alpha: 0}, 0.67);
+
+    new FlxTimer().start(0.54, function(tmr:FlxTimer)
+    {
+        FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.73, {ease: FlxEase.quartIn});
+        FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
+        {
+            PlayState.loadWeek(Week.loadWeek('taikoWeek', false), 'hard');
             FlxG.switchState(new PlayState());
         }});
     });
