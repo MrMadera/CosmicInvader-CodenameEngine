@@ -779,6 +779,7 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
 
     characterName = charName;
 
+    FlxTween.cancelTweensOf(characterIcon);
     characterIcon.frames = Paths.getSparrowAtlas('menus/freeplay/icons/' + charName);
     characterIcon.animation.addByPrefix('idle', 'idle', 8, false);
     characterIcon.animation.addByPrefix('confirm', 'confirm0', 8, false);
@@ -786,7 +787,7 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
 
     characterIcon.screenCenter();
     characterIcon.scale.set(4.5, 4.5);
-    FlxTween.tween(characterIcon, {"scale.x": 4, "scale.y": 4}, 0.45, {ease: FlxEase.quartOut});
+    FlxTween.tween(characterIcon, {"scale.x": 4, "scale.y": 4, alpha: 1}, 0.45, {ease: FlxEase.quartOut});
 
     switch(characterName)
     {
