@@ -11,5 +11,8 @@
 	"displayName": "planet collapse",
 	"beatsPerMeasure": 4,
 	"needsVoices": true,
+	"variants": [
+		"pico"
+	],
 	"bpm": 142
 }
