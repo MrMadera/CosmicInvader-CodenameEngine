@@ -419,7 +419,12 @@ function postUpdate(elapsed)
                 {
                     FlxTween.tween(songsItem, {x: 40}, 0.6, {ease: FlxEase.quartOut});
                 }
-            
+
+                FlxTween.cancelTweensOf(iconLeft);
+                FlxTween.cancelTweensOf(iconRight);
+
+                FlxTween.tween(iconLeft, {x: 25}, 0.6, {ease: FlxEase.quartOut});
+                FlxTween.tween(iconRight, {x: FlxG.width - iconRight.width - 25}, 0.6, {ease: FlxEase.quartOut});
         }
     }
 
@@ -613,6 +618,9 @@ function itemInteract(name:String)
         case 'songs': 
             //FlxG.switchState(new FreeplayState());
             currentMenu = CurrentMenu.SONGS;
+
+            FlxTween.cancelTweensOf(iconLeft);
+            FlxTween.cancelTweensOf(iconRight);
 
             FlxTween.tween(iconLeft, {x: -iconLeft.width - 20}, 0.6, {ease: FlxEase.quartOut});
             FlxTween.tween(iconRight, {x: FlxG.width + 20}, 0.6, {ease: FlxEase.quartOut});
