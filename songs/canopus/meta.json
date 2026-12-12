@@ -11,5 +11,8 @@
 	"displayName": "Canopus",
 	"needsVoices": false,
 	"beatsPerMeasure": 4,
+	"variants": [
+		"pico"
+	],
 	"bpm": 140
 }
