@@ -1,7 +1,8 @@
 var redirectStates:Map<FlxState, String> = [
     TitleState => "TitleStateCustom",
     MainMenuState => "TitleStateCustom",
-    FreeplayState => "TitleStateCustom"
+    FreeplayState => "TitleStateCustom",
+    StoryMenuState => "TitleStateCustom"
 ];
 
 public static var comeFrom:String = '';

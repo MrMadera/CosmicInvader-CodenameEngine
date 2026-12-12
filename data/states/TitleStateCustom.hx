@@ -31,6 +31,9 @@ function create()
         case 'funkin.menus.FreeplayState':
             currentMenu = CurrentMenu.FREEPLAY;
             trace('Set target menu to FREEPLAY');
+        case 'funkin.menus.StoryMenuState':
+            currentMenu = CurrentMenu.SONGS;
+            trace('Set target menu to SONGS');
         default:
             trace('No target menu has been set! ' + comeFrom);
             currentMenu = CurrentMenu.MAIN;
@@ -178,6 +181,15 @@ function initSongsMenu()
     {
         storyItem.alpha = 0;
         freeplayItem.alpha = 0;
+    }
+    else
+    {
+        var songsItem = mainMenuItemsGrp.members[0];
+        if(songsItem != null)
+        {
+            songsItem.x = FlxG.width / 2 - songsItem.width / 2;
+            songsItem.alpha = 1;
+        }
     }
 }
 
