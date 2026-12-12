@@ -26,7 +26,7 @@ var poloUp:FlxSprite;
 var poloDown:FlxSprite;
 
 var selectedObj:FlxSprite;
-var selectedObjOffset:Array<Float> = [-8, -8];
+var selectedObjOffset:Array<Float> = [-6, -6];
 
 var koolShader:CustomShader;
 function initMainMenu()
@@ -57,6 +57,7 @@ function initMainMenu()
     selectedObj = new FlxSprite();
     selectedObj.loadGraphic(Paths.image('menus/main/selectCapsule'));
     selectedObj.antialiasing = true;
+    selectedObj.color = 0xFF00FFFF;
     add(selectedObj);
 
     mainMenuItemsGrp = new FlxTypedGroup<FlxSprite>();
