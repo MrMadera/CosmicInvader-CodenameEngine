@@ -77,6 +77,8 @@ function create()
 
     freeplayTextsAngle = curSelectedFreeplay * 120;
     freeplayTexts.angle = curSelectedFreeplay * 120;
+
+    changeCharacter(characterName, true);
 }
 
 function initTitleState()
@@ -252,8 +254,8 @@ function initFreeplayMenu()
 
     characterIcon = new FlxSprite();
     characterIcon.frames = Paths.getSparrowAtlas('menus/freeplay/icons/bf');
-    characterIcon.animation.addByPrefix('idle', 'idle', 24, false);
-    characterIcon.animation.addByPrefix('confirm', 'confirm', 24, false);
+    characterIcon.animation.addByPrefix('idle', 'idle', 3, false);
+    characterIcon.animation.addByPrefix('confirm', 'confirm', 3, false);
     characterIcon.animation.play('idle', true);
     characterIcon.scale.set(4, 4);
     characterIcon.updateHitbox();
@@ -438,6 +440,7 @@ function handleSongsBehaviour(elapsed:Float)
 }
 
 var freeplayTextsAngle:Float = 0;
+static var characterName:String = 'bf';
 function handleFreeplayBehaviour(elapsed:Float)
 {
     if(currentStatus != CurrentStatus.ACTIVE) return;
@@ -456,6 +459,11 @@ function handleFreeplayBehaviour(elapsed:Float)
     if(controls.ACCEPT)
     {
         enterSongFreeplay();
+    }
+
+    if(FlxG.keys.justPressed.C)
+    {
+        changeCharacter(characterName == 'bf' ? 'pico' : 'bf');
     }
 
     freeplayTexts.angle = FlxMath.lerp(freeplayTexts.angle, freeplayTextsAngle, elapsed * 10);
@@ -495,6 +503,8 @@ function enterSongFreeplay()
     blackBackground.alpha = 0.45;
     whiteBackground.alpha = 1;
 
+    characterIcon.animation.play('confirm', true);
+
     FlxTween.tween(whiteBackground, {alpha: 0}, 0.67);
 
     new FlxTimer().start(0.54, function(tmr:FlxTimer)
@@ -502,7 +512,7 @@ function enterSongFreeplay()
         FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.73, {ease: FlxEase.quartIn});
         FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.8, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
-		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', '', false, false);
+		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', false, false);
             FlxG.switchState(new PlayState());
         }});
     });
@@ -671,6 +681,18 @@ function showFreeplayItems()
     FlxTween.tween(bluThing, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(freeplayTexts, {alpha: 0.8}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterIcon, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+}
+
+function changeCharacter(charName:String, ignoreSound:Bool = false)
+{
+    if(!ignoreSound) FlxG.sound.play(Paths.sound('menu-scroll'));
+
+    characterName = charName;
+
+    characterIcon.frames = Paths.getSparrowAtlas('menus/freeplay/icons/' + charName);
+    characterIcon.animation.addByPrefix('idle', 'idle', 8, false);
+    characterIcon.animation.addByPrefix('confirm', 'confirm0', 8, false);
+    characterIcon.animation.play('idle', true);
 }
 
 class MainMenuObj extends FlxSprite
