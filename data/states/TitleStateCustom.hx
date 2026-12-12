@@ -61,7 +61,7 @@ function create()
     blackBackground.screenCenter();
     blackBackground.alpha = 0;
     add(blackBackground);
-    
+
     initTitleState();
     initMainMenu();
     initSongsMenu();
@@ -478,7 +478,7 @@ var songNames:Array<String> = [
     'canopus',
     'planet-collapse'
 ];
-function enterSongFreplay()
+function enterSongFreeplay()
 {
     if(currentStatus != CurrentStatus.ACTIVE) return;
     
