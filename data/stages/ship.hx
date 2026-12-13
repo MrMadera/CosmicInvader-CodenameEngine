@@ -65,3 +65,11 @@ function measureHit(measure) {
         }
     }
 }
+
+function stepHit(curStep) {
+    
+    if (curStep == 256 && curSong.toLowerCase() == 'canopus') {
+        FlxTween.tween(sprite_18, {x: 2600}, 20, {ease: FlxEase.quadOut});
+    }
+
+}
