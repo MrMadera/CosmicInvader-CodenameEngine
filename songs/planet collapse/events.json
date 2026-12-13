@@ -1,1 +1,2676 @@
-{"events":[{"params":[800,270,false,0,"linear","InOut",false],"name":"Camera Position","time":0},{"params":[0,true,16.5,"circ","In"],"name":"Camera Movement","time":92.5925925925922},{"params":[true,0.7,"camGame",3,"cube","Out","direct",false],"name":"Camera Zoom","time":1574.07407407407},{"params":[800,650,true,4,"back","Out",false],"name":"Camera Position","time":3148.14814814815},{"params":[1,true,3,"cube","Out"],"name":"Camera Movement","time":4444.44444444445},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":5000},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":5648.14814814815},{"params":[false,0.8,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":5648.14814814815},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":6296.2962962963},{"params":[true,0.7,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":7407.40740740741},{"params":[true,0.6,"camGame",4,"quad","Out","direct",false],"name":"Camera Zoom","time":8888.88888888886},{"params":[800,650,true,4,"expo","Out",false],"name":"Camera Position","time":8888.88888888886},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":10277.7777777778},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":10925.925925926},{"params":[true,0.75,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":11574.0740740741},{"params":[true,0.8,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":12222.2222222222},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":12407.4074074074},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":13055.5555555556},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":13333.3333333333},{"params":[true,0.65,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":14814.8148148148},{"params":[true,0.7,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":16296.2962962963},{"params":[true,0.6,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":17777.7777777778},{"params":[1,true,4,"quart","Out"],"name":"Camera Movement","time":19259.2592592593},{"params":[true,0.65,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":20740.7407407407},{"params":[true,0.7,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":22222.2222222222},{"params":[true,0.6,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":23703.7037037037},{"params":[800,650,true,1.75,"expo","Out",false],"name":"Camera Position","time":24166.6666666667},{"params":[true,0.5,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":24166.6666666667},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":25185.1851851852},{"params":[false,0.7,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":25185.1851851852},{"params":[0,true,4,"quart","Out"],"name":"Camera Movement","time":25370.3703703704},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":25370.3703703704},{"params":[true,0.7,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":26666.6666666667},{"params":[true,0.8,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":27407.4074074074},{"params":[true,0.65,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":27870.3703703704},{"params":[1,true,6,"cube","Out"],"name":"Camera Movement","time":28055.5555555555},{"params":[true,0.6,"camGame",6,"quart","Out","direct",false],"name":"Camera Zoom","time":28055.5555555555},{"params":[true,0.7,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":29629.6296296296},{"params":[true,0.8,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":30370.3703703704},{"params":[true,0.65,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":30833.3333333334},{"params":[800,650,true,6,"cube","Out",false],"name":"Camera Position","time":31018.5185185185},{"params":[true,0.6,"camGame",6,"quart","Out","direct",false],"name":"Camera Zoom","time":31018.5185185185},{"params":[true,0.62,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":31851.8518518519},{"params":[true,0.64,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":32685.1851851852},{"params":[true,0.66,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":33425.9259259259},{"params":[true,0.68,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":34166.6666666666},{"params":[true,0.7,"camGame",4,"quart","Out","direct",false],"name":"Camera Zoom","time":34907.4074074074},{"params":[400,650,true,7,"circ","In",false],"name":"Camera Position","time":34907.4074074074},{"params":[1800,700,false,4,"linear","InOut",false],"name":"Camera Position","time":35555.5555555555},{"params":[1,true,7.5,"circ","Out"],"name":"Camera Movement","time":35648.1481481481},{"params":[true,0.6,"camGame",7.5,"circ","Out","direct",false],"name":"Camera Zoom","time":35648.1481481481},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":36388.8888888889},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":37037.0370370371},{"params":[false,0.7,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":37037.0370370371},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":37777.7777777778},{"params":[false,0.8,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":37777.7777777778},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":38518.5185185185},{"params":[false,0.7,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":38518.5185185185},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":38796.2962962963},{"params":[false,0.6,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":38796.2962962963},{"params":[false,0.5,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":39074.0740740741},{"params":[800,650,false,6,"cube","Out",false],"name":"Camera Position","time":39074.0740740741},{"params":[true,0.6,"camGame",4,"quint","Out","direct",false],"name":"Camera Zoom","time":39444.4444444444},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":40000},{"params":[true,0.55,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":40000},{"params":[false,0.6,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":40277.7777777778},{"params":[false,0.65,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":40555.5555555555},{"params":[false,0.7,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":40833.3333333333},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":41111.1111111111},{"params":[1,true,4,"cube","Out"],"name":"Camera Movement","time":41481.4814814815},{"params":[true,0.55,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":41481.4814814815},{"params":[false,0.6,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":41759.2592592592},{"params":[false,0.65,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":42037.037037037},{"params":[false,0.7,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":42314.8148148148},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":42592.5925925926},{"params":[true,0.5,"camGame",3.75,"cube","Out","direct",false],"name":"Camera Zoom","time":42962.962962963},{"params":[800,650,true,3.25,"circ","Out",false],"name":"Camera Position","time":42962.962962963},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":44444.4444444445},{"params":[1,true,4,"expo","Out"],"name":"Camera Movement","time":45925.9259259259},{"params":[true,0.7,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":46666.6666666667},{"params":[true,0.65,"camGame",3.5,"cube","Out","direct",false],"name":"Camera Zoom","time":47407.4074074074},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":48888.8888888889},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":48888.8888888889},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":50370.3703703704},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":51851.8518518519},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":53333.3333333333},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":54074.0740740741},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":54444.4444444444},{"params":[1,true,3.25,"cube","Out"],"name":"Camera Movement","time":54814.8148148148},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":54814.8148148148},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":56296.2962962963},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":57777.7777777778},{"params":[true,0.6,"camGame",1.25,"cube","Out","direct",false],"name":"Camera Zoom","time":59259.2592592592},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":60000},{"params":[false,0.75,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":60555.5555555555},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":60740.7407407407},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":60740.7407407407},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":62407.4074074074},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":63703.7037037037},{"params":[false,0.55,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":65185.1851851852},{"params":[false,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":65555.5555555556},{"params":[20,450,false,4,"linear","InOut",false],"name":"Camera Position","time":65555.5555555556},{"params":[650,850,false,4,"linear","InOut",false],"name":"Camera Position","time":65925.9259259259},{"params":[false,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":65925.9259259259},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":66296.2962962963},{"params":[false,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":66296.2962962963},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":66666.6666666667},{"params":[1,true,4,"cube","Out"],"name":"Camera Movement","time":66666.6666666667},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":68333.3333333333},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":69629.6296296297},{"params":[false,0.55,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":71111.1111111111},{"params":[false,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":71481.4814814815},{"params":[950,690,false,4,"linear","InOut",false],"name":"Camera Position","time":71481.4814814815},{"params":[false,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":71851.8518518519},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":71851.8518518519},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":72222.2222222222},{"params":[false,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":72222.2222222222},{"params":[800,650,true,4,"circ","Out",false],"name":"Camera Position","time":72592.5925925926},{"params":[true,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":72592.5925925926},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":74074.074074074},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":74074.074074074},{"params":[1,true,4,"cube","Out"],"name":"Camera Movement","time":75555.5555555555},{"params":[true,0.65,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":76666.6666666667},{"params":[true,0.7,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":78148.1481481482},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":78518.5185185185},{"params":[true,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":78518.5185185185},{"params":[1,true,4,"cube","Out"],"name":"Camera Movement","time":80000},{"params":[800,650,true,4,"cube","Out",false],"name":"Camera Position","time":81481.4814814814},{"params":[true,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":81481.4814814814},{"params":[true,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":82962.962962963},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":84444.4444444445},{"params":[true,0.65,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":84444.4444444445},{"params":[true,0.7,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":85740.7407407407},{"params":[1,true,6,"cube","Out"],"name":"Camera Movement","time":87407.4074074074},{"params":[true,0.6,"camGame",6,"cube","Out","direct",false],"name":"Camera Zoom","time":87407.4074074074},{"params":[800,650,true,4,"cube","Out",false],"name":"Camera Position","time":88148.148148148},{"params":[true,0.65,"camGame",6,"cube","Out","direct",false],"name":"Camera Zoom","time":88703.7037037041},{"params":[true,0.7,"camGame",6,"cube","Out","direct",false],"name":"Camera Zoom","time":89814.8148148145},{"params":[1,true,6,"cube","Out"],"name":"Camera Movement","time":90370.3703703706},{"params":[true,0.55,"camGame",6,"cube","Out","direct",false],"name":"Camera Zoom","time":90370.3703703706},{"params":[true,0.65,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":92777.7777777776},{"params":[true,0.55,"camGame",6,"cube","Out","direct",false],"name":"Camera Zoom","time":93333.3333333337},{"params":[true,0.65,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":95740.7407407407},{"params":[0,false,6,"cube","Out"],"name":"Camera Movement","time":96296.2962962959},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":96296.2962962959},{"params":[false,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":96574.0740740739},{"params":[false,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":96851.851851852},{"params":[1,false,6,"cube","Out"],"name":"Camera Movement","time":97129.62962963},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":97129.62962963},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":97407.4074074072},{"params":[0,false,6,"cube","Out"],"name":"Camera Movement","time":97777.7777777779},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":97777.7777777779},{"params":[false,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":98055.5555555559},{"params":[false,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":98333.3333333331},{"params":[1,false,6,"cube","Out"],"name":"Camera Movement","time":98611.1111111111},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":98611.1111111111},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":98888.8888888891},{"params":[1,false,6,"cube","Out"],"name":"Camera Movement","time":99259.259259259},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":99259.259259259},{"params":[false,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":99537.037037037},{"params":[false,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":99814.8148148151},{"params":[false,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":100000},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":100185.185185185},{"params":[false,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":100370.37037037},{"params":[true,0.6,"camGame",1.5,"cube","Out","direct",false],"name":"Camera Zoom","time":100555.555555556},{"params":[false,0.5,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":100740.740740741},{"params":[false,0.55,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":101018.518518518},{"params":[false,0.6,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":101296.296296296},{"params":[true,0.65,"camGame",6,"quint","Out","direct",false],"name":"Camera Zoom","time":101574.074074074},{"params":[true,0.55,"camGame",6,"cube","Out","direct",false],"name":"Camera Zoom","time":102222.222222222},{"params":[0,true,4,"cube","Out"],"name":"Camera Movement","time":102407.407407407},{"params":[true,0.6,"camGame",3,"cube","Out","direct",false],"name":"Camera Zoom","time":103703.703703704},{"params":[true,0.65,"camGame",3,"cube","Out","direct",false],"name":"Camera Zoom","time":104259.259259259},{"params":[true,0.55,"camGame",3,"cube","Out","direct",false],"name":"Camera Zoom","time":104814.814814814},{"params":[1,true,4,"cube","Out"],"name":"Camera Movement","time":105185.185185185},{"params":[true,0.6,"camGame",3,"cube","Out","direct",false],"name":"Camera Zoom","time":105740.74074074},{"params":[true,0.55,"camGame",3,"cube","Out","direct",false],"name":"Camera Zoom","time":106296.296296296},{"params":[1755,740,true,16,"circ","In",false],"name":"Camera Position","time":106666.666666666},{"params":[true,0.7,"camGame",16,"circ","In","direct",false],"name":"Camera Zoom","time":106666.666666666},{"params":[-195,725,false,4,"linear","InOut",false],"name":"Camera Position","time":108148.148148148},{"params":[0,true,4,"circ","Out"],"name":"Camera Movement","time":108240.740740741},{"params":[true,0.6,"camGame",3,"circ","Out","direct",false],"name":"Camera Zoom","time":108240.740740741},{"params":[800,650,true,4,"back","Out",false],"name":"Camera Position","time":109814.814814815},{"params":[1,true,2.5,"cube","Out"],"name":"Camera Movement","time":111111.111111111},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":111666.666666667},{"params":[1,false,4,"linear","InOut"],"name":"Camera Movement","time":112314.814814815},{"params":[false,0.8,"camGame",4,"linear","InOut","direct",false],"name":"Camera Zoom","time":112314.814814815},{"params":[0,false,4,"linear","InOut"],"name":"Camera Movement","time":112962.962962963},{"params":[true,0.7,"camGame",4,"cube","Out","direct",false],"name":"Camera Zoom","time":114074.074074074},{"params":[true,0.6,"camGame",4,"quad","Out","direct",false],"name":"Camera Zoom","time":115555.555555556},{"params":[1,true,4,"cube","Out"],"name":"Camera Movement","time":115555.555555556},{"params":[800,650,true,4,"expo","Out",false],"name":"Camera Position","time":116574.074074074},{"params":[true,0.65,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":116944.444444445},{"params":[true,0.7,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":117592.592592593},{"params":[true,0.75,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":118240.740740741},{"params":[1,false,4,"cube","Out"],"name":"Camera Movement","time":118518.518518519},{"params":[0,false,4,"cube","Out"],"name":"Camera Movement","time":118796.296296297},{"params":[800,650,false,4,"expo","Out",false],"name":"Camera Position","time":119074.074074074},{"params":[false,0.5,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":119074.074074074},{"params":[true,0.6,"camGame",2,"cube","Out","direct",false],"name":"Camera Zoom","time":119629.62962963},{"params":[0,false,4,"cube","Out"],"name":"Camera Movement","time":120000},{"params":[1,false,4,"cube","Out"],"name":"Camera Movement","time":120185.185185185},{"params":[true,0.8,"camGame",40,"circ","Out","direct",false],"name":"Camera Zoom","time":120185.185185185}]}
+{
+  "events": [
+    {
+      "params": [
+        800,
+        270,
+        false,
+        0,
+        "linear",
+        "InOut",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 0.0
+    },
+    {
+      "params": [
+        0,
+        true,
+        16.5,
+        "circ",
+        "In"
+      ],
+      "name": "Camera Movement",
+      "time": 105.633803
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        3,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 1795.774648
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "back",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 3591.549296
+    },
+    {
+      "params": [
+        1,
+        true,
+        3,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 5070.422535
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 5704.225352
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 6443.661972
+    },
+    {
+      "params": [
+        false,
+        0.8,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 6443.661972
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 7183.098592
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 8450.704225
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "quad",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 10140.84507
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "expo",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 10140.84507
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 11725.352113
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 12464.788732
+    },
+    {
+      "params": [
+        true,
+        0.75,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 13204.225352
+    },
+    {
+      "params": [
+        true,
+        0.8,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 13943.661972
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 14154.929577
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 14894.366197
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 15211.267606
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 16901.408451
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 18591.549296
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 20281.690141
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "quart",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 21971.830986
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 23661.971831
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 25352.112676
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 27042.253521
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        1.75,
+        "expo",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 27570.422535
+    },
+    {
+      "params": [
+        true,
+        0.5,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 27570.422535
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 28732.394366
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 28732.394366
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "quart",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 28943.661972
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 28943.661972
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 30422.535211
+    },
+    {
+      "params": [
+        true,
+        0.8,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 31267.605634
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 31795.774648
+    },
+    {
+      "params": [
+        1,
+        true,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 32007.042254
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        6,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 32007.042254
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 33802.816901
+    },
+    {
+      "params": [
+        true,
+        0.8,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 34647.887324
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 35176.056338
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        6,
+        "cube",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 35387.323944
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        6,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 35387.323944
+    },
+    {
+      "params": [
+        true,
+        0.62,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 36338.028169
+    },
+    {
+      "params": [
+        true,
+        0.64,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 37288.732394
+    },
+    {
+      "params": [
+        true,
+        0.66,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 38133.802817
+    },
+    {
+      "params": [
+        true,
+        0.68,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 38978.873239
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "quart",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 39823.943662
+    },
+    {
+      "params": [
+        400,
+        650,
+        true,
+        7,
+        "circ",
+        "In",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 39823.943662
+    },
+    {
+      "params": [
+        1800,
+        700,
+        false,
+        4,
+        "linear",
+        "InOut",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 40563.380282
+    },
+    {
+      "params": [
+        1,
+        true,
+        7.5,
+        "circ",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 40669.014085
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        7.5,
+        "circ",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 40669.014085
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 41514.084507
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 42253.521127
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 42253.521127
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 43098.591549
+    },
+    {
+      "params": [
+        false,
+        0.8,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 43098.591549
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 43943.661972
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 43943.661972
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 44260.56338
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 44260.56338
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 44577.464789
+    },
+    {
+      "params": [
+        800,
+        650,
+        false,
+        6,
+        "cube",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 44577.464789
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "quint",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 45000.0
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 45633.802817
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 45633.802817
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 45950.704225
+    },
+    {
+      "params": [
+        false,
+        0.65,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 46267.605634
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 46584.507042
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 46901.408451
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 47323.943662
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 47323.943662
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 47640.84507
+    },
+    {
+      "params": [
+        false,
+        0.65,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 47957.746479
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 48274.647887
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 48591.549296
+    },
+    {
+      "params": [
+        true,
+        0.5,
+        "camGame",
+        3.75,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 49014.084507
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        3.25,
+        "circ",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 49014.084507
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 50704.225352
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "expo",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 52394.366197
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 53239.43662
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        3.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 54084.507042
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 55774.647887
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 55774.647887
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 57464.788732
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 59154.929577
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 60845.070423
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 61690.140845
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 62112.676056
+    },
+    {
+      "params": [
+        1,
+        true,
+        3.25,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 62535.211268
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 62535.211268
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 64225.352113
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 65915.492958
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        1.25,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 67605.633803
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 68450.704225
+    },
+    {
+      "params": [
+        false,
+        0.75,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 69084.507042
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 69295.774648
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 69295.774648
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 71197.183099
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 72676.056338
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 74366.197183
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 74788.732394
+    },
+    {
+      "params": [
+        20,
+        450,
+        false,
+        4,
+        "linear",
+        "InOut",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 74788.732394
+    },
+    {
+      "params": [
+        650,
+        850,
+        false,
+        4,
+        "linear",
+        "InOut",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 75211.267606
+    },
+    {
+      "params": [
+        false,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 75211.267606
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 75633.802817
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 75633.802817
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 76056.338028
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 76056.338028
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 77957.746479
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 79436.619718
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 81126.760563
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 81549.295775
+    },
+    {
+      "params": [
+        950,
+        690,
+        false,
+        4,
+        "linear",
+        "InOut",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 81549.295775
+    },
+    {
+      "params": [
+        false,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 81971.830986
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 81971.830986
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 82394.366197
+    },
+    {
+      "params": [
+        false,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 82394.366197
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "circ",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 82816.901408
+    },
+    {
+      "params": [
+        true,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 82816.901408
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 84507.042254
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 84507.042254
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 86197.183099
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 87464.788732
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 89154.929577
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 89577.464789
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 89577.464789
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 91267.605634
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "cube",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 92957.746479
+    },
+    {
+      "params": [
+        true,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 92957.746479
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 94647.887324
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 96338.028169
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 96338.028169
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 97816.901408
+    },
+    {
+      "params": [
+        1,
+        true,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 99718.309859
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        6,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 99718.309859
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "cube",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 100563.380282
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        6,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 101197.183099
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        6,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 102464.788732
+    },
+    {
+      "params": [
+        1,
+        true,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 103098.591549
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        6,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 103098.591549
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 105845.070423
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        6,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 106478.873239
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 109225.352113
+    },
+    {
+      "params": [
+        0,
+        false,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 109859.15493
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 109859.15493
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 110176.056338
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 110492.957746
+    },
+    {
+      "params": [
+        1,
+        false,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 110809.859155
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 110809.859155
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 111126.760563
+    },
+    {
+      "params": [
+        0,
+        false,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 111549.295775
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 111549.295775
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 111866.197183
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 112183.098592
+    },
+    {
+      "params": [
+        1,
+        false,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 112500.0
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 112500.0
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 112816.901408
+    },
+    {
+      "params": [
+        1,
+        false,
+        6,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 113239.43662
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 113239.43662
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 113556.338028
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 113873.239437
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 114084.507042
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 114295.774648
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 114507.042254
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        1.5,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 114718.309859
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 114929.577465
+    },
+    {
+      "params": [
+        false,
+        0.55,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 115246.478873
+    },
+    {
+      "params": [
+        false,
+        0.6,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 115563.380282
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        6,
+        "quint",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 115880.28169
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        6,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 116619.71831
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 116830.985915
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        3,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 118309.859155
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        3,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 118943.661972
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        3,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 119577.464789
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 120000.0
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        3,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 120633.802817
+    },
+    {
+      "params": [
+        true,
+        0.55,
+        "camGame",
+        3,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 121267.605634
+    },
+    {
+      "params": [
+        1755,
+        740,
+        true,
+        16,
+        "circ",
+        "In",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 121690.140845
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        16,
+        "circ",
+        "In",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 121690.140845
+    },
+    {
+      "params": [
+        -195,
+        725,
+        false,
+        4,
+        "linear",
+        "InOut",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 123380.28169
+    },
+    {
+      "params": [
+        0,
+        true,
+        4,
+        "circ",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 123485.915493
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        3,
+        "circ",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 123485.915493
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "back",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 125281.690141
+    },
+    {
+      "params": [
+        1,
+        true,
+        2.5,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 126760.56338
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 127394.366197
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 128133.802817
+    },
+    {
+      "params": [
+        false,
+        0.8,
+        "camGame",
+        4,
+        "linear",
+        "InOut",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 128133.802817
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "linear",
+        "InOut"
+      ],
+      "name": "Camera Movement",
+      "time": 128873.239437
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        4,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 130140.84507
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        4,
+        "quad",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 131830.985915
+    },
+    {
+      "params": [
+        1,
+        true,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 131830.985915
+    },
+    {
+      "params": [
+        800,
+        650,
+        true,
+        4,
+        "expo",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 132992.957746
+    },
+    {
+      "params": [
+        true,
+        0.65,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 133415.492958
+    },
+    {
+      "params": [
+        true,
+        0.7,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 134154.929577
+    },
+    {
+      "params": [
+        true,
+        0.75,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 134894.366197
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 135211.267606
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 135528.169014
+    },
+    {
+      "params": [
+        800,
+        650,
+        false,
+        4,
+        "expo",
+        "Out",
+        false
+      ],
+      "name": "Camera Position",
+      "time": 135845.070423
+    },
+    {
+      "params": [
+        false,
+        0.5,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 135845.070423
+    },
+    {
+      "params": [
+        true,
+        0.6,
+        "camGame",
+        2,
+        "cube",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 136478.873239
+    },
+    {
+      "params": [
+        0,
+        false,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 136901.408451
+    },
+    {
+      "params": [
+        1,
+        false,
+        4,
+        "cube",
+        "Out"
+      ],
+      "name": "Camera Movement",
+      "time": 137112.676056
+    },
+    {
+      "params": [
+        true,
+        0.8,
+        "camGame",
+        40,
+        "circ",
+        "Out",
+        "direct",
+        false
+      ],
+      "name": "Camera Zoom",
+      "time": 137112.676056
+    }
+  ]
+}
