@@ -571,6 +571,7 @@ function handleTitleBehaviour(elapsed:Float)
 
     if(controls.ACCEPT)
     {
+        currentStatus = CurrentStatus.INACTIVE;
         FlxG.sound.play(Paths.sound('menu-accept-special'));
 
         whiteBackground.alpha = 1;
@@ -586,6 +587,7 @@ function handleTitleBehaviour(elapsed:Float)
             FlxTween.tween(iconRight, {x: FlxG.width - iconRight.width - 25}, 0.67, {ease: FlxEase.quartOut});
 
             showMainItems();
+            currentStatus = CurrentStatus.ACTIVE;
         });
     }
 }
