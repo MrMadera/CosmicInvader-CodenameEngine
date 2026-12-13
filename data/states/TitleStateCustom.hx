@@ -995,10 +995,12 @@ function hideCreditsItems()
     FlxTween.cancelTweensOf(infoTabCredits);
     FlxTween.cancelTweensOf(creditsCharacter);
     FlxTween.cancelTweensOf(infoTxtCredits);
+    FlxTween.cancelTweensOf(blackBackground);
 
     FlxTween.tween(infoTabCredits, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(creditsCharacter, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTxtCredits, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(blackBackground, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function showCreditsItems()
@@ -1006,10 +1008,12 @@ function showCreditsItems()
     FlxTween.cancelTweensOf(infoTabCredits);
     FlxTween.cancelTweensOf(creditsCharacter);
     FlxTween.cancelTweensOf(infoTxtCredits);
+    FlxTween.cancelTweensOf(blackBackground);
 
     FlxTween.tween(infoTabCredits, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTxtCredits, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(creditsCharacter, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(blackBackground, {alpha: 0.25}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function changeCharacter(charName:String, ignoreSound:Bool = false)
