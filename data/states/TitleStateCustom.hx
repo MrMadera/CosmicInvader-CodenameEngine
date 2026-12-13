@@ -68,6 +68,12 @@ function create()
     }
     currentStatus = CurrentStatus.ACTIVE;
 
+    if(currentMenu != CurrentMenu.TITLE)
+    {
+        FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+        FlxG.sound.music.fadeIn(2, 0, 0.55);
+    }
+
     koolShader = new CustomShader('liquid');
     koolShader.iTime = 0;
     koolShader.amount = 0.5;
