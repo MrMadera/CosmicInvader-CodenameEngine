@@ -110,6 +110,7 @@ function create()
     poloDown = new FlxSprite();
     poloDown.loadGraphic(Paths.image('menus/main/polo'));
     poloDown.y = FlxG.height - poloDown.height;
+    poloDown.flipX = true;
     poloDown.scrollFactor.set(0, 0);
     add(poloDown);
     

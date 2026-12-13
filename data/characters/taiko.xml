@@ -1,5 +1,5 @@
 <!DOCTYPE codename-engine-character>
-<character x="-30" y="310" icon="taiko" color="#AE66CE" holdTime="6.1">
+<character x="-30" y="310" color="#578795" holdTime="6.1">
 	<anim name="idle" anim="idle"/>
 	<anim name="singUP" anim="up" x="7" y="37"/>
 	<anim name="singLEFT" anim="left" x="45" y="25"/>
