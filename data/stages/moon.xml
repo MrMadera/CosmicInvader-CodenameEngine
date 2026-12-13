@@ -4,6 +4,7 @@
 	<sprite x="366.99999943404" scroll="0.1" sprite="earth" y="-134.00000038407" type="none" name="sprite_4"/>
 	<sprite x="-1112" sprite="monn" y="-406" type="none" scrollx="0.95" name="sprite_5"/>
 	<sprite x="-476.050538831285" sprite="rocks" y="731.264044281651" type="none" name="sprite_6"/>
+	<sprite x="1691.71481831643" sprite="flag" y="91.3414891186824" name="sprite_10"/>
 	<girlfriend scale="1" x="648" scroll="1" y="249.597979746447"/>
 	<dad x="87.9999999999965" y="268.568542494924"/>
 	<boyfriend x="1175.65685424898" y="294.50966799128"/>

@@ -1,0 +1,12 @@
+import funkin.options.Options;
+
+var ogSetting:Bool;
+
+function create() {
+    ogSetting = Options.colorHealthBar;
+    Options.colorHealthBar = false;
+}
+
+function destroy() {
+    Options.colorHealthBar = ogSetting;
+}

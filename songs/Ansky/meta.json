@@ -11,5 +11,8 @@
 	"displayName": "Ansky",
 	"needsVoices": true,
 	"beatsPerMeasure": 4,
+	"variants": [
+		"pico"
+	],
 	"bpm": 130
 }

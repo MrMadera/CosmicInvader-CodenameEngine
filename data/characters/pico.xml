@@ -1,5 +1,5 @@
 <!DOCTYPE codename-engine-character>
-<character y="260" sprite="PICO" flipX="true" camx="-100" camy="100" isPlayer="true" icon="picon" color="#B5D653">
+<character y="260" sprite="PICO" flipX="true" camx="-100" camy="50" isPlayer="true" icon="picon" color="#B5D653" gameOverChar="pico-dead">
 	<anim name="idle" anim="Pico Idle Dance"/>
 	<anim name="singDOWN" anim="Pico Down Note" x="104" y="-90" indices="0..13"/>
 	<anim name="singRIGHT" anim="Pico Note Right" x="-54" y="-15" indices="0..13"/>
