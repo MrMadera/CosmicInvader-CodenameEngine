@@ -17,5 +17,6 @@
 	<sprite x="-118.226892457611" sprite="alien" y="340.62091635592" type="beat" name="sprite_11"/>
 	<dad x="132.057398348533" y="317.823006643378"/>
 	<boyfriend x="1074.0275194169" y="330.338140634559"/>
+	<sprite x="-1203.18410960468" scroll="1.2" sprite="amogus" y="1000" type="beat" scale="1.37" name="sprite_18"/>
 	<sprite x="-1133" sprite="light" y="-326" type="none" alpha="0.5" name="sprite_4"/>
 </stage>
