@@ -1,0 +1,8 @@
+function postUpdate(elapsed) {
+    for(s in strumLines) {
+        s.notes.forEach(function(n) {
+            if(n.isSustainNote)
+                n.alpha = 1;
+        });
+    }
+}

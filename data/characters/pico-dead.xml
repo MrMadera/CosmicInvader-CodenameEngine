@@ -1,0 +1,6 @@
+<!DOCTYPE codename-engine-character>
+<character sprite="muertepico" flipX="true" camx="-30" camy="200" isPlayer="true" icon="pico-dead">
+	<anim name="deathLoop" anim="retry" x="-96" y="-378" fps="12" loop="true"/>
+	<anim name="deathConfirm" anim="confirm" x="132" y="-179"/>
+	<anim name="firstDeath" anim="muertepico" x="677" y="-26"/>
+</character>
