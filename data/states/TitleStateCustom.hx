@@ -799,7 +799,7 @@ function enterSongFreeplay()
         FlxTween.tween(blackBackgroundTOP, {alpha: 1}, 0.67, {ease: FlxEase.quartIn});
         FlxTween.tween(FlxG.camera, {zoom: 1.25}, 0.67, {ease: FlxEase.quartIn, onComplete: function(twn:FlxTween)
         {
-            characterIconTimer?.cancel();
+            if(characterIconTimer != null) characterIconTimer?.cancel();
 		    PlayState.loadSong(songNames[curSelectedFreeplay], 'hard', characterName == 'pico' ? 'pico' : '', false, false);
             FlxG.switchState(new PlayState());
         }});
