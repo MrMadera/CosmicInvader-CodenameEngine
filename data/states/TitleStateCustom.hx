@@ -5,6 +5,7 @@ import funkin.editors.EditorPicker;
 import funkin.savedata.FunkinSave;
 import funkin.menus.ModSwitchMenu;
 import flixel.addons.transition.FlxTransitionableState;
+import hxvlc.flixel.FlxVideoSprite;
 
 var wiggleShader:CustomShader = new CustomShader('boiling');
 var boilingTime:Float = 0;
@@ -17,6 +18,7 @@ enum CurrentStatus
 
 enum CurrentMenu
 {
+    VIDEO;
     TITLE;
     MAIN;
     SONGS;
@@ -43,6 +45,7 @@ function preCreate()
     FlxTransitionableState.skipTransOut = true;
 }
 
+static var initialized:Bool = false;
 function create()
 {
 
@@ -64,9 +67,6 @@ function create()
             currentMenu = CurrentMenu.MAIN;
     }
     currentStatus = CurrentStatus.ACTIVE;
-
-    FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
-    FlxG.sound.music.fadeIn(2, 0, 0.55);
 
     koolShader = new CustomShader('liquid');
     koolShader.iTime = 0;
@@ -104,13 +104,6 @@ function create()
     initFreeplayMenu();
     initCreditsMenu();
 
-    blackBackgroundTOP = new FlxSprite();
-    blackBackgroundTOP.makeGraphic(1500, 1000, 0xFF000000);
-    blackBackgroundTOP.antialiasing = true;
-    blackBackgroundTOP.screenCenter();
-    blackBackgroundTOP.alpha = 0;
-    add(blackBackgroundTOP);
-
     poloUp = new FlxSprite();
     poloUp.loadGraphic(Paths.image('menus/main/polo'));
     poloUp.flipY = true;
@@ -123,12 +116,51 @@ function create()
     poloDown.flipX = true;
     poloDown.scrollFactor.set(0, 0);
     add(poloDown);
+
+    blackBackgroundTOP = new FlxSprite();
+    blackBackgroundTOP.makeGraphic(1500, 1000, 0xFF000000);
+    blackBackgroundTOP.antialiasing = true;
+    blackBackgroundTOP.screenCenter();
+    blackBackgroundTOP.alpha = (!initialized) ? 1 : 0;
+    add(blackBackgroundTOP);
     
     iconRight.y = poloUp.y + poloUp.height + 25;
     iconLeft.y = poloDown.y - iconLeft.height - 25;
 
     freeplayTextsAngle = curSelectedFreeplay * 120;
     freeplayTexts.angle = curSelectedFreeplay * 120;
+
+    if(!initialized)
+    {
+        initialized = true;
+
+        currentStatus = CurrentStatus.INACTIVE;
+        currentMenu = CurrentMenu.VIDEO;
+
+        var video:FlxVideoSprite = new FlxVideoSprite(0, 0);
+        video.antialiasing = true;
+        video.scrollFactor.set(0, 0);
+        video.bitmap.onFormatSetup.add(function():Void
+        {
+            if (video.bitmap != null && video.bitmap.bitmapData != null)
+            {
+                final scale:Float = Math.min(FlxG.width / video.bitmap.bitmapData.width, FlxG.height / video.bitmap.bitmapData.height);
+
+                video.setGraphicSize(video.bitmap.bitmapData.width * scale, video.bitmap.bitmapData.height * scale);
+                video.updateHitbox();
+                video.screenCenter();
+            }
+        });
+        video.bitmap.onEndReached.add(function()
+        {
+            startTitle();
+            video.destroy();
+        });
+        add(video);
+
+        if (video.load(Paths.video("intro")))
+            new FlxTimer().start(0.001, (_) -> video.play());
+    }
 }
 
 var logo:FlxSprite;
@@ -148,15 +180,26 @@ function initTitleState()
     {
         logo.alpha = 0;
     }
-    else
+}
+
+function startTitle()
+{
+    currentStatus = CurrentStatus.ACTIVE;
+    currentMenu = CurrentMenu.TITLE;
+
+    new FlxTimer().start(0.001, (_) -> {
+        FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
+        FlxG.sound.music.fadeIn(2, 0, 0.55);
+    });
+
+    FlxTween.tween(blackBackgroundTOP, {alpha: 0}, 0.55);
+
+    logo.y += 30;
+    FlxTween.tween(logo, {alpha: 1, y: logo.y - 30}, 0.65, {ease: FlxEase.quartOut, onComplete: function(twn:FlxTween)
     {
-        logo.y += 30;
-        FlxTween.tween(logo, {alpha: 1, y: logo.y - 30}, 0.65, {ease: FlxEase.quartOut, onComplete: function(twn:FlxTween)
-        {
-            FlxTween.tween(logo, {y: logo.y - 4}, 2, {ease: FlxEase.smoothStepInOut, type: 4});
-            FlxTween.tween(logo, {angle: 1}, 3, {ease: FlxEase.smootherStepInOut, type: 4});
-        }});
-    }
+        FlxTween.tween(logo, {y: logo.y - 4}, 2, {ease: FlxEase.smoothStepInOut, type: 4});
+        FlxTween.tween(logo, {angle: 1}, 3, {ease: FlxEase.smootherStepInOut, type: 4});
+    }});
 }
 
 var mainMenuItems:Array<String> = [
