@@ -818,6 +818,7 @@ function enterSongStory()
     
     currentStatus = CurrentStatus.INACTIVE;
     FlxG.sound.play(Paths.sound('menu-accept'));
+    FlxG.sound.music.fadeOut(0.55);
     
     blackBackground.alpha = 0.45;
     whiteBackground.alpha = 1;
