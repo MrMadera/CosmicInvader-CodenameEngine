@@ -52,7 +52,7 @@ function create()
     switch(comeFrom)
     {
         case 'funkin.menus.TitleState':
-            currentMenu = CurrentMenu.TITLE;
+            currentMenu = CurrentMenu.VIDEO;
         case 'funkin.menus.MainMenuState':
             currentMenu = CurrentMenu.MAIN;
             trace('Set target menu to MAIN');
