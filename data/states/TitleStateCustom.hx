@@ -32,8 +32,8 @@ var bgColor:FlxSprite;
 var blackBackgroundTOP:FlxSprite;
 
 var creditsArr:Array<Dynamic> = [
-    ['gBv2209', 'Artist, Musician, Charter, Coder', [0, 0]],
-    ['Heromax', 'Artist, Charter', [40, 0]],
+    ['gBv2209', 'Artist, Animator, Musician, Charter, Coder', [0, 0]],
+    ['Heromax', 'Artist, Animator, Charter', [40, 0]],
     ['Mr. Madera', 'Coder, Charter, SFX', [0, 0]],
     ['CloudyWave', 'Musician, Charter', [5, 0]],
     ['E1000', 'Artist, Charter', [70, 0]]
