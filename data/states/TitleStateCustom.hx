@@ -623,6 +623,7 @@ function handleTitleBehaviour(elapsed:Float)
         whiteBackground.alpha = 1;
         FlxTween.tween(whiteBackground, {alpha: 0}, 0.65);
         
+        FlxTween.cancelTweensOf(logo);
         FlxTween.tween(logo, {alpha: 0, y: logo.y - 45}, 0.8, {ease: FlxEase.quartOut});
 
         currentMenu = CurrentMenu.MAIN;
