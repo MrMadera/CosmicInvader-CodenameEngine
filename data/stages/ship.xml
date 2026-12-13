@@ -8,9 +8,12 @@
 	<sprite x="-1141.6499380129" scroll="0.75" sprite="bitfloat" y="134.87461704925" type="none" scale="0.500336912675329" name="sprite_12"/>
 	<sprite x="-847.119592138321" sprite="amogusfloat" y="305.229861941054" type="none" scale="0.789985498454265" name="sprite_13"/>
 	<sprite x="-967.22178686888" sprite="amogus2float" y="396.402371667574" type="none" name="sprite_14"/>
+	<sprite x="-967.22178686888" sprite="cow" y="396.402371667574" type="none" name="sprite_16"/>
+	<sprite x="-967.22178686888" sprite="onstage" y="396.402371667574" type="none" name="sprite_15"/>
 	<sprite x="-1121.19522033829" sprite="reflect" y="-185.79806508463" type="none" name="sprite_5"/>
 	<sprite x="-1127.6020196046" sprite="main" y="-345.96879380178" type="none" name="sprite_3"/>
 	<girlfriend scale="1" x="496" scroll="1" y="325"/>
+	<sprite x="462" sprite="emajr" y="768" type="beat" name="sprite_17"/>
 	<sprite x="-118.226892457611" sprite="alien" y="340.62091635592" type="beat" name="sprite_11"/>
 	<dad x="132.057398348533" y="317.823006643378"/>
 	<boyfriend x="1074.0275194169" y="330.338140634559"/>
