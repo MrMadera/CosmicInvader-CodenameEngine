@@ -45,10 +45,8 @@ function preCreate()
     FlxTransitionableState.skipTransOut = true;
 }
 
-static var initialized:Bool = false;
 function create()
 {
-
     switch(comeFrom)
     {
         case 'funkin.menus.TitleState':
@@ -68,7 +66,7 @@ function create()
     }
     currentStatus = CurrentStatus.ACTIVE;
 
-    if(currentMenu != CurrentMenu.TITLE)
+    if(currentMenu != CurrentMenu.VIDEO)
     {
         FlxG.sound.playMusic(Paths.music('freakyMenu'), 0);
         FlxG.sound.music.fadeIn(2, 0, 0.55);
@@ -127,7 +125,7 @@ function create()
     blackBackgroundTOP.makeGraphic(1500, 1000, 0xFF000000);
     blackBackgroundTOP.antialiasing = true;
     blackBackgroundTOP.screenCenter();
-    blackBackgroundTOP.alpha = (!initialized) ? 1 : 0;
+    blackBackgroundTOP.alpha = currentMenu == CurrentMenu.VIDEO ? 1 : 0;
     add(blackBackgroundTOP);
     
     iconRight.y = poloUp.y + poloUp.height + 25;
@@ -136,10 +134,8 @@ function create()
     freeplayTextsAngle = curSelectedFreeplay * 120;
     freeplayTexts.angle = curSelectedFreeplay * 120;
 
-    if(!initialized)
+    if(currentMenu == CurrentMenu.VIDEO)
     {
-        initialized = true;
-
         currentStatus = CurrentStatus.INACTIVE;
         currentMenu = CurrentMenu.VIDEO;
 
