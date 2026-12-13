@@ -21,12 +21,20 @@ enum CurrentMenu
     MAIN;
     SONGS;
     FREEPLAY;
+    CREDITS;
 }
 
 var currentMenu:CurrentMenu;
 var currentStatus:CurrentStatus;
 var bgColor:FlxSprite;
 var blackBackgroundTOP:FlxSprite;
+
+var creditsArr:Array<Dynamic> = [
+    ['gBv2209', 'Artist, Musician, Charter, Coder', [0, 0]],
+    ['Heromax', 'Artist, Charter', [40, 0]],
+    ['CloudyWave', 'Musician, Charter', [5, 0]],
+    ['E1000', 'Artist, Charter', [70, 0]]
+];
 
 function preCreate()
 {
@@ -93,6 +101,7 @@ function create()
     initMainMenu();
     initSongsMenu();
     initFreeplayMenu();
+    initCreditsMenu();
 
     blackBackgroundTOP = new FlxSprite();
     blackBackgroundTOP.makeGraphic(1500, 1000, 0xFF000000);
@@ -255,7 +264,7 @@ function initSongsMenu()
 var whiteBackground:FlxSprite;
 var blackBackground:FlxSprite;
 var pressCToChange:FlxText;
-var infoTab:FlxSprite;
+var infoTabFreeplay:FlxSprite;
 var infoTxt:FlxText;
 var characterRender:FlxSprite;
 var lights:FlxSprite;
@@ -277,15 +286,15 @@ function initFreeplayMenu()
 
     FlxTween.tween(pressCToChange, {y: pressCToChange.y - 15}, 1.8, {ease: FlxEase.smoothStepInOut, type: 4});
     
-    infoTab = new FlxSprite();
-    infoTab.loadGraphic(Paths.image('menus/freeplay/infoTab'));
-    infoTab.screenCenter();
-    infoTab.antialiasing = true;
-    infoTab.x = 65;
-    infoTab.shader = wiggleShader;
-    add(infoTab);
+    infoTabFreeplay = new FlxSprite();
+    infoTabFreeplay.loadGraphic(Paths.image('menus/freeplay/infoTab'));
+    infoTabFreeplay.screenCenter();
+    infoTabFreeplay.antialiasing = true;
+    infoTabFreeplay.x = 65;
+    infoTabFreeplay.shader = wiggleShader;
+    add(infoTabFreeplay);
 
-    infoTxt = new FlxText(70, infoTab.y + 10, infoTab.width - 10, 'Song');
+    infoTxt = new FlxText(70, infoTabFreeplay.y + 10, infoTabFreeplay.width - 10, 'Song');
     infoTxt.setFormat(Paths.font('GAU_pop_magic.ttf'), 20, 0xFFFFFFFF, "center");
     infoTxt.antialiasing = true;
     add(infoTxt);
@@ -355,7 +364,7 @@ function initFreeplayMenu()
     if(currentMenu != CurrentMenu.FREEPLAY)
     {
         lights.alpha = 0;
-        infoTab.alpha = 0;
+        infoTabFreeplay.alpha = 0;
         infoTxt.alpha = 0;
         pressCToChange.alpha = 0;
         characterRender.alpha = 0;
@@ -368,6 +377,44 @@ function initFreeplayMenu()
     else 
     {
         changeCharacter(characterName, true);
+    }
+}
+
+var infoTabCredits:FlxSprite;
+var infoTxtCredits:FlxText;
+var creditsCharacter:CreditsCharacter;
+function initCreditsMenu()
+{
+    infoTabCredits = new FlxSprite();
+    infoTabCredits.loadGraphic(Paths.image('menus/freeplay/infoTab'));
+    infoTabCredits.screenCenter();
+    infoTabCredits.antialiasing = true;
+    infoTabCredits.x += 265;
+    infoTabCredits.y += 60;
+    infoTabCredits.shader = wiggleShader;
+    add(infoTabCredits);
+
+    infoTxtCredits = new FlxText(infoTabCredits.x + 5, infoTabCredits.y + 5, infoTabCredits.width - 10, '', 12);
+    infoTxtCredits.setFormat(Paths.font('GAU_pop_magic.ttf'), 20, 0xFFFFFFFF, "center");
+    infoTxtCredits.antialiasing = true;
+    add(infoTxtCredits);
+
+    creditsCharacter = new CreditsCharacter();
+    creditsCharacter.loadGraphic(Paths.image('menus/credits/gbv2209'));
+    creditsCharacter.antialiasing = true;
+    creditsCharacter.screenCenter();
+    creditsCharacter.x += -130;
+    creditsCharacter.y += 45;
+    creditsCharacter.shader = wiggleShader;
+    add(creditsCharacter);
+
+    creditsCharacter.oY = creditsCharacter.y;
+
+    if(currentMenu != CurrentMenu.CREDITS)
+    {
+        infoTabCredits.alpha = 0;
+        infoTxtCredits.alpha = 0;
+        creditsCharacter.alpha = 0;
     }
 }
 
@@ -446,6 +493,7 @@ function postUpdate(elapsed)
     handleTitleBehaviour(elapsed);
     handleSongsBehaviour(elapsed);
     handleFreeplayBehaviour(elapsed);
+    handleCreditsBehaviour(elapsed);
 
     if(controls.BACK)
     {
@@ -480,6 +528,24 @@ function postUpdate(elapsed)
                 if(songsItem != null)
                 {
                     FlxTween.tween(songsItem, {x: 40}, 0.4, {ease: FlxEase.quartOut});
+                }
+
+                FlxTween.cancelTweensOf(iconLeft);
+                FlxTween.cancelTweensOf(iconRight);
+
+                FlxTween.tween(iconLeft, {x: 25}, 0.6, {ease: FlxEase.quartOut});
+                FlxTween.tween(iconRight, {x: FlxG.width - iconRight.width - 25}, 0.6, {ease: FlxEase.quartOut});
+            case CurrentMenu.CREDITS:
+                FlxG.sound.play(Paths.sound('menu-cancel'));
+                currentMenu = CurrentMenu.MAIN;
+                    
+                hideCreditsItems();
+                showMainItems();
+
+                var creditsItem = mainMenuItemsGrp.members[1];
+                if(creditsItem != null)
+                {
+                    FlxTween.tween(creditsItem, {x: 360, y: 300}, 0.4, {ease: FlxEase.quartOut});
                 }
 
                 FlxTween.cancelTweensOf(iconLeft);
@@ -610,6 +676,22 @@ function handleFreeplayBehaviour(elapsed:Float)
     }
 }
 
+function handleCreditsBehaviour(elapsed:Float)
+{
+    if(currentMenu != CurrentMenu.CREDITS) return;
+
+    if(controls.UP_P)
+    {
+        changeSelection(-1);
+    }
+
+    if(controls.DOWN_P)
+    {
+        changeSelection(1);
+    }
+}
+
+public static var curSelectedCredits:Int = 0;
 public static var curSelectedFreeplay:Int = 0;
 function changeSelection(change:Int = 0)
 {
@@ -624,7 +706,19 @@ function changeSelection(change:Int = 0)
             curSelectedFreeplay = FlxMath.wrap(curSelectedFreeplay + change, 0, 2);
             if(change > 0) freeplayTextsAngle += 120;
             else if(change < 0) freeplayTextsAngle -= 120;
+        case CurrentMenu.CREDITS:
+            curSelectedCredits = FlxMath.wrap(curSelectedCredits + change, 0, creditsArr.length - 1);
+            infoTxtCredits.text = creditsArr[curSelectedCredits][0] + '\n' + creditsArr[curSelectedCredits][1];
 
+            FlxTween.cancelTweensOf(creditsCharacter);
+
+            creditsCharacter.loadGraphic(Paths.image('menus/credits/' + creditsArr[curSelectedCredits][0].toLowerCase()));
+            creditsCharacter.alpha = 0;
+
+            creditsCharacter.y += change > 0 ? 30 : -30;
+            creditsCharacter.offset.set(creditsArr[curSelectedCredits][2][0], creditsArr[curSelectedCredits][2][1]);
+
+            FlxTween.tween(creditsCharacter, {alpha: 1, y: creditsCharacter.oY}, 0.4, {ease: FlxEase.quartOut});
         default:
     }
 
@@ -734,6 +828,23 @@ function itemInteract(name:String)
             showFreeplayItems();
 
             changeCharacter(characterName, true);
+        case 'credits':
+            currentMenu = CurrentMenu.CREDITS;
+
+            FlxTween.tween(iconLeft, {x: -iconLeft.width - 20}, 0.6, {ease: FlxEase.quartOut});
+            FlxTween.tween(iconRight, {x: FlxG.width + 20}, 0.6, {ease: FlxEase.quartOut});
+
+            hideMainItems([1]);
+            showCreditsItems();
+
+            var creditsItem = mainMenuItemsGrp.members[1];
+            if(creditsItem != null)
+            {
+                FlxTween.tween(creditsItem, {x: FlxG.width / 2 - creditsItem.width / 2, y: 80}, 0.4, {ease: FlxEase.quartOut});
+                creditsItem.animation.play('idle', true);
+            }
+
+            changeSelection();
         case 'options':
             characterIconTimer?.cancel();
             FlxG.switchState(new OptionsMenu());
@@ -836,7 +947,7 @@ function hideFreeplayItems()
     FlxTween.cancelTweensOf(freeplayTexts);
     FlxTween.cancelTweensOf(characterIcon);
     FlxTween.cancelTweensOf(characterRender);
-    FlxTween.cancelTweensOf(infoTab);
+    FlxTween.cancelTweensOf(infoTabFreeplay);
     FlxTween.cancelTweensOf(infoTxt);
     FlxTween.cancelTweensOf(pressCToChange);
 
@@ -847,7 +958,7 @@ function hideFreeplayItems()
     FlxTween.tween(freeplayTexts, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterIcon, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterRender, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
-    FlxTween.tween(infoTab, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTabFreeplay, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTxt, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(pressCToChange, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
 }
@@ -861,7 +972,7 @@ function showFreeplayItems()
     FlxTween.cancelTweensOf(freeplayTexts);
     FlxTween.cancelTweensOf(characterIcon);
     FlxTween.cancelTweensOf(characterRender);
-    FlxTween.cancelTweensOf(infoTab);
+    FlxTween.cancelTweensOf(infoTabFreeplay);
     FlxTween.cancelTweensOf(infoTxt);
     FlxTween.cancelTweensOf(pressCToChange);
 
@@ -872,9 +983,31 @@ function showFreeplayItems()
     FlxTween.tween(freeplayTexts, {alpha: 0.8}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterIcon, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(characterRender, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
-    FlxTween.tween(infoTab, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTabFreeplay, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(infoTxt, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
     FlxTween.tween(pressCToChange, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+}
+
+function hideCreditsItems()
+{
+    FlxTween.cancelTweensOf(infoTabCredits);
+    FlxTween.cancelTweensOf(creditsCharacter);
+    FlxTween.cancelTweensOf(infoTxtCredits);
+
+    FlxTween.tween(infoTabCredits, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(creditsCharacter, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTxtCredits, {alpha: 0}, 0.65, {ease: FlxEase.quartOut});
+}
+
+function showCreditsItems()
+{
+    FlxTween.cancelTweensOf(infoTabCredits);
+    FlxTween.cancelTweensOf(creditsCharacter);
+    FlxTween.cancelTweensOf(infoTxtCredits);
+
+    FlxTween.tween(infoTabCredits, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(infoTxtCredits, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
+    FlxTween.tween(creditsCharacter, {alpha: 1}, 0.65, {ease: FlxEase.quartOut});
 }
 
 function changeCharacter(charName:String, ignoreSound:Bool = false)
@@ -933,6 +1066,15 @@ function changeCharacter(charName:String, ignoreSound:Bool = false)
 }
 
 class MainMenuObj extends FlxSprite
+{
+    public var oY:Float = 0;
+    public function new(x:Float = 0, y:Float = 0)
+    {
+        super(x, y);
+    }
+}
+
+class CreditsCharacter extends FlxSprite
 {
     public var oY:Float = 0;
     public function new(x:Float = 0, y:Float = 0)
