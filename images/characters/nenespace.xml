@@ -1,33 +1,35 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TextureAtlas imagePath="nenespace.png">
+<TextureAtlas imagePath="nene_space.png">
 	<!-- Created with Adobe Animate version 22.0.2.168 -->
 	<!-- http://www.adobe.com/products/animate.html -->
-	<SubTexture name="idle10000" x="489" y="715" width="389" height="614" frameX="0" frameY="-6" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10001" x="489" y="715" width="389" height="614" frameX="0" frameY="-6" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10002" x="926" y="2043" width="388" height="615" frameX="0" frameY="-5" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10003" x="926" y="2043" width="388" height="615" frameX="0" frameY="-5" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10004" x="488" y="2060" width="388" height="619" frameX="-2" frameY="-1" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10005" x="488" y="2060" width="388" height="619" frameX="-2" frameY="-1" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10006" x="50" y="50" width="389" height="620" frameX="-3" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10007" x="50" y="50" width="389" height="620" frameX="-3" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10008" x="50" y="720" width="389" height="620" frameX="-3" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10009" x="50" y="720" width="389" height="620" frameX="-3" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10010" x="50" y="720" width="389" height="620" frameX="-3" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10011" x="50" y="720" width="389" height="620" frameX="-3" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10012" x="50" y="2060" width="388" height="620" frameX="-4" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle10013" x="50" y="2060" width="388" height="620" frameX="-4" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle20000" x="489" y="1379" width="389" height="614" frameX="-3" frameY="-6" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20001" x="489" y="1379" width="389" height="614" frameX="-3" frameY="-6" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20002" x="489" y="50" width="389" height="615" frameX="-4" frameY="-5" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20003" x="489" y="50" width="389" height="615" frameX="-4" frameY="-5" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20004" x="488" y="2729" width="388" height="619" frameX="-2" frameY="-1" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20005" x="488" y="2729" width="388" height="619" frameX="-2" frameY="-1" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20006" x="50" y="2730" width="388" height="620" frameX="-1" frameY="0" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20007" x="50" y="2730" width="388" height="620" frameX="-1" frameY="0" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20008" x="50" y="720" width="389" height="620" frameX="0" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle20009" x="50" y="720" width="389" height="620" frameX="0" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle20010" x="50" y="720" width="389" height="620" frameX="0" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle20011" x="50" y="720" width="389" height="620" frameX="0" frameY="0" frameWidth="392" frameHeight="620"/>
-	<SubTexture name="idle20012" x="50" y="1390" width="389" height="620" frameX="0" frameY="0" frameWidth="393" frameHeight="620"/>
-	<SubTexture name="idle20013" x="50" y="1390" width="389" height="620" frameX="0" frameY="0" frameWidth="393" frameHeight="620"/>
+	<SubTexture name="idle10000" x="100" y="100" width="330" height="618" frameX="0" frameY="-10" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10001" x="100" y="100" width="330" height="618" frameX="0" frameY="-10" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10002" x="530" y="100" width="329" height="623" frameX="-5" frameY="-5" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10003" x="530" y="100" width="329" height="623" frameX="-5" frameY="-5" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10004" x="959" y="100" width="325" height="626" frameX="-10" frameY="-2" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10005" x="959" y="100" width="325" height="626" frameX="-10" frameY="-2" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10006" x="1384" y="100" width="321" height="627" frameX="-12" frameY="-1" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10007" x="1384" y="100" width="321" height="627" frameX="-12" frameY="-1" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10008" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10009" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10010" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10011" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10012" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10013" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle10014" x="1805" y="100" width="320" height="628" frameX="-13" frameY="0" frameWidth="335" frameHeight="628"/>
+	<SubTexture name="idle20000" x="2225" y="100" width="304" height="615" frameX="-14" frameY="-13" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20001" x="2225" y="100" width="304" height="615" frameX="-14" frameY="-13" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20002" x="2629" y="100" width="302" height="621" frameX="-11" frameY="-7" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20003" x="2629" y="100" width="302" height="621" frameX="-11" frameY="-7" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20004" x="3031" y="100" width="311" height="625" frameX="-6" frameY="-3" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20005" x="3031" y="100" width="311" height="625" frameX="-6" frameY="-3" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20006" x="3442" y="100" width="319" height="627" frameX="-1" frameY="-1" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20007" x="3442" y="100" width="319" height="627" frameX="-1" frameY="-1" frameWidth="320" frameHeight="628"/>
+	<SubTexture name="idle20008" x="100" y="828" width="320" height="628"/>
+	<SubTexture name="idle20009" x="100" y="828" width="320" height="628"/>
+	<SubTexture name="idle20010" x="100" y="828" width="320" height="628"/>
+	<SubTexture name="idle20011" x="100" y="828" width="320" height="628"/>
+	<SubTexture name="idle20012" x="100" y="828" width="320" height="628"/>
+	<SubTexture name="idle20013" x="100" y="828" width="320" height="628"/>
+	<SubTexture name="idle20014" x="100" y="828" width="320" height="628"/>
 </TextureAtlas>
